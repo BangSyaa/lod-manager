@@ -1,0 +1,2280 @@
+[
+  {
+    "rank": 1,
+    "name": "Xavier",
+    "pick_rate": 3.67,
+    "win_rate": 51.26,
+    "ban_rate": 9.52,
+    "meta_priority": 52.1,
+    "power_rating": 79.5,
+    "ban_weight": 9.52,
+    "counters": [
+      "Phoveus",
+      "Wanwan",
+      "Luo Yi",
+      "Martis",
+      "Belerick"
+    ]
+  },
+  {
+    "rank": 2,
+    "name": "Bruno",
+    "pick_rate": 2.77,
+    "win_rate": 56.92,
+    "ban_rate": 20.1,
+    "meta_priority": 54.0,
+    "power_rating": 89.1,
+    "ban_weight": 20.1,
+    "counters": [
+      "Ling",
+      "Cici",
+      "Balmond",
+      "Khaleed",
+      "Marcel"
+    ]
+  },
+  {
+    "rank": 3,
+    "name": "Granger",
+    "pick_rate": 2.32,
+    "win_rate": 50.57,
+    "ban_rate": 10.78,
+    "meta_priority": 38.1,
+    "power_rating": 78.4,
+    "ban_weight": 10.78,
+    "counters": [
+      "Baxia",
+      "Nana",
+      "Aurora",
+      "Hanzo",
+      "Hanabi"
+    ]
+  },
+  {
+    "rank": 4,
+    "name": "Angela",
+    "pick_rate": 2.28,
+    "win_rate": 45.18,
+    "ban_rate": 20.9,
+    "meta_priority": 49.2,
+    "power_rating": 69.3,
+    "ban_weight": 20.9,
+    "counters": [
+      "Roger",
+      "Khaleed",
+      "Benedetta",
+      "X.Borg",
+      "Lancelot"
+    ]
+  },
+  {
+    "rank": 5,
+    "name": "Guinevere",
+    "pick_rate": 2.25,
+    "win_rate": 51.91,
+    "ban_rate": 11.67,
+    "meta_priority": 38.3,
+    "power_rating": 80.6,
+    "ban_weight": 11.67,
+    "counters": [
+      "X.Borg",
+      "Zhask",
+      "Gord",
+      "Valentina",
+      "Roger"
+    ]
+  },
+  {
+    "rank": 6,
+    "name": "Suyou",
+    "pick_rate": 2.17,
+    "win_rate": 49.56,
+    "ban_rate": 4.18,
+    "meta_priority": 28.7,
+    "power_rating": 76.7,
+    "ban_weight": 4.18,
+    "counters": [
+      "Pharsa",
+      "Leomord",
+      "Cici",
+      "Aldous",
+      "Wanwan"
+    ]
+  },
+  {
+    "rank": 7,
+    "name": "Floryn",
+    "pick_rate": 1.83,
+    "win_rate": 54.72,
+    "ban_rate": 53.79,
+    "meta_priority": 81.9,
+    "power_rating": 85.4,
+    "ban_weight": 53.79,
+    "counters": [
+      "Carmilla",
+      "Marcel",
+      "Argus",
+      "Aulus",
+      "Gord"
+    ]
+  },
+  {
+    "rank": 8,
+    "name": "Yi Sun-shin",
+    "pick_rate": 1.65,
+    "win_rate": 50.1,
+    "ban_rate": 1.85,
+    "meta_priority": 20.1,
+    "power_rating": 77.6,
+    "ban_weight": 1.85,
+    "counters": [
+      "Vale",
+      "Hylos",
+      "Zhask",
+      "Phoveus",
+      "Leomord"
+    ]
+  },
+  {
+    "rank": 9,
+    "name": "Lunox",
+    "pick_rate": 1.6,
+    "win_rate": 52.17,
+    "ban_rate": 3.24,
+    "meta_priority": 21.1,
+    "power_rating": 81.1,
+    "ban_weight": 3.24,
+    "counters": [
+      "Hilda",
+      "Hanzo",
+      "Zilong",
+      "Aurora",
+      "Yve"
+    ]
+  },
+  {
+    "rank": 10,
+    "name": "Minotaur",
+    "pick_rate": 1.56,
+    "win_rate": 55.26,
+    "ban_rate": 24.49,
+    "meta_priority": 45.1,
+    "power_rating": 86.3,
+    "ban_weight": 24.49,
+    "counters": [
+      "Wanwan",
+      "Silvanna",
+      "Layla",
+      "Zhask",
+      "Aamon"
+    ]
+  },
+  {
+    "rank": 11,
+    "name": "Obsidia",
+    "pick_rate": 1.54,
+    "win_rate": 43.46,
+    "ban_rate": 15.74,
+    "meta_priority": 34.8,
+    "power_rating": 66.5,
+    "ban_weight": 15.74,
+    "counters": [
+      "Roger",
+      "Leomord",
+      "Pharsa",
+      "Aldous",
+      "Julian"
+    ]
+  },
+  {
+    "rank": 12,
+    "name": "Carmilla",
+    "pick_rate": 1.52,
+    "win_rate": 48.52,
+    "ban_rate": 42.17,
+    "meta_priority": 65.0,
+    "power_rating": 74.9,
+    "ban_weight": 42.17,
+    "counters": [
+      "Zhask",
+      "Chip",
+      "Yve",
+      "Hilda",
+      "Popol & Kupa"
+    ]
+  },
+  {
+    "rank": 13,
+    "name": "Belerick",
+    "pick_rate": 1.45,
+    "win_rate": 46.27,
+    "ban_rate": 34.76,
+    "meta_priority": 55.6,
+    "power_rating": 71.2,
+    "ban_weight": 34.76,
+    "counters": [
+      "Jawhead",
+      "Aurora",
+      "Silvanna",
+      "Hilda",
+      "Khaleed"
+    ]
+  },
+  {
+    "rank": 14,
+    "name": "Freya",
+    "pick_rate": 1.41,
+    "win_rate": 56.9,
+    "ban_rate": 41.75,
+    "meta_priority": 63.2,
+    "power_rating": 89.0,
+    "ban_weight": 41.75,
+    "counters": [
+      "Luo Yi",
+      "Hilda",
+      "Diggie",
+      "Popol & Kupa",
+      "Zhask"
+    ]
+  },
+  {
+    "rank": 15,
+    "name": "Kadita",
+    "pick_rate": 1.38,
+    "win_rate": 52.08,
+    "ban_rate": 2.02,
+    "meta_priority": 17.2,
+    "power_rating": 80.9,
+    "ban_weight": 2.02,
+    "counters": [
+      "Khaleed",
+      "Aamon",
+      "Fanny",
+      "Yve",
+      "Ixia"
+    ]
+  },
+  {
+    "rank": 16,
+    "name": "Kagura",
+    "pick_rate": 1.38,
+    "win_rate": 51.44,
+    "ban_rate": 1.4,
+    "meta_priority": 16.4,
+    "power_rating": 79.8,
+    "ban_weight": 1.4,
+    "counters": [
+      "Luo Yi",
+      "Gord",
+      "Jawhead",
+      "Hilda",
+      "Argus"
+    ]
+  },
+  {
+    "rank": 17,
+    "name": "Beatrix",
+    "pick_rate": 1.36,
+    "win_rate": 52.27,
+    "ban_rate": 4.54,
+    "meta_priority": 19.8,
+    "power_rating": 81.2,
+    "ban_weight": 4.54,
+    "counters": [
+      "Edith",
+      "Phoveus",
+      "Pharsa",
+      "Lylia",
+      "Aurora"
+    ]
+  },
+  {
+    "rank": 18,
+    "name": "Khufra",
+    "pick_rate": 1.36,
+    "win_rate": 54.38,
+    "ban_rate": 18.21,
+    "meta_priority": 35.6,
+    "power_rating": 84.8,
+    "ban_weight": 18.21,
+    "counters": [
+      "Jawhead",
+      "Julian",
+      "Vale",
+      "Mathilda",
+      "Brody"
+    ]
+  },
+  {
+    "rank": 19,
+    "name": "Hirara",
+    "pick_rate": 1.35,
+    "win_rate": 46.92,
+    "ban_rate": 74.3,
+    "meta_priority": 100.0,
+    "power_rating": 72.3,
+    "ban_weight": 74.3,
+    "counters": [
+      "Roger",
+      "Lolita",
+      "Chip",
+      "X.Borg",
+      "Karina"
+    ]
+  },
+  {
+    "rank": 20,
+    "name": "Selena",
+    "pick_rate": 1.35,
+    "win_rate": 51.31,
+    "ban_rate": 1.85,
+    "meta_priority": 16.6,
+    "power_rating": 79.6,
+    "ban_weight": 1.85,
+    "counters": [
+      "Hylos",
+      "Nana",
+      "Khaleed",
+      "Roger",
+      "X.Borg"
+    ]
+  },
+  {
+    "rank": 21,
+    "name": "Lukas",
+    "pick_rate": 1.35,
+    "win_rate": 51.33,
+    "ban_rate": 24.84,
+    "meta_priority": 43.1,
+    "power_rating": 79.7,
+    "ban_weight": 24.84,
+    "counters": [
+      "Chip",
+      "Faramis",
+      "Jawhead",
+      "Alpha",
+      "Gatotkaca"
+    ]
+  },
+  {
+    "rank": 22,
+    "name": "Lesley",
+    "pick_rate": 1.34,
+    "win_rate": 47.66,
+    "ban_rate": 4.31,
+    "meta_priority": 19.3,
+    "power_rating": 73.5,
+    "ban_weight": 4.31,
+    "counters": [
+      "Chip",
+      "Leomord",
+      "Yin",
+      "Uranus",
+      "Marcel"
+    ]
+  },
+  {
+    "rank": 23,
+    "name": "Dori",
+    "pick_rate": 1.33,
+    "win_rate": 50.52,
+    "ban_rate": 36.45,
+    "meta_priority": 56.2,
+    "power_rating": 78.3,
+    "ban_weight": 36.45,
+    "counters": [
+      "Balmond",
+      "X.Borg",
+      "Cici",
+      "Leomord",
+      "Franco"
+    ]
+  },
+  {
+    "rank": 24,
+    "name": "Rafaela",
+    "pick_rate": 1.32,
+    "win_rate": 53.64,
+    "ban_rate": 8.64,
+    "meta_priority": 24.1,
+    "power_rating": 83.5,
+    "ban_weight": 8.64,
+    "counters": [
+      "Baxia",
+      "Valentina",
+      "Wanwan",
+      "Harley",
+      "Valir"
+    ]
+  },
+  {
+    "rank": 25,
+    "name": "Paquito",
+    "pick_rate": 1.3,
+    "win_rate": 49.64,
+    "ban_rate": 2.44,
+    "meta_priority": 16.7,
+    "power_rating": 76.8,
+    "ban_weight": 2.44,
+    "counters": [
+      "Roger",
+      "Helcurt",
+      "Dyrroth",
+      "Vexana",
+      "Terizla"
+    ]
+  },
+  {
+    "rank": 26,
+    "name": "Sora",
+    "pick_rate": 1.29,
+    "win_rate": 49.08,
+    "ban_rate": 2.29,
+    "meta_priority": 16.4,
+    "power_rating": 75.9,
+    "ban_weight": 2.29,
+    "counters": [
+      "Faramis",
+      "Khaleed",
+      "Luo Yi",
+      "Aamon",
+      "Silvanna"
+    ]
+  },
+  {
+    "rank": 27,
+    "name": "Nolan",
+    "pick_rate": 1.24,
+    "win_rate": 46.2,
+    "ban_rate": 12.9,
+    "meta_priority": 28.1,
+    "power_rating": 71.1,
+    "ban_weight": 12.9,
+    "counters": [
+      "Nana",
+      "Balmond",
+      "Estes",
+      "Vale",
+      "Silvanna"
+    ]
+  },
+  {
+    "rank": 28,
+    "name": "Argus",
+    "pick_rate": 1.23,
+    "win_rate": 56.22,
+    "ban_rate": 18.15,
+    "meta_priority": 34.0,
+    "power_rating": 87.9,
+    "ban_weight": 18.15,
+    "counters": [
+      "Grock",
+      "Alpha",
+      "Dyrroth",
+      "Yve",
+      "Johnson"
+    ]
+  },
+  {
+    "rank": 29,
+    "name": "Badang",
+    "pick_rate": 1.16,
+    "win_rate": 46.28,
+    "ban_rate": 6.85,
+    "meta_priority": 20.2,
+    "power_rating": 71.2,
+    "ban_weight": 6.85,
+    "counters": [
+      "Edith",
+      "Layla",
+      "Vale",
+      "Martis",
+      "Yin"
+    ]
+  },
+  {
+    "rank": 30,
+    "name": "Clint",
+    "pick_rate": 1.15,
+    "win_rate": 49.63,
+    "ban_rate": 0.37,
+    "meta_priority": 12.6,
+    "power_rating": 76.8,
+    "ban_weight": 0.37,
+    "counters": [
+      "Hilda",
+      "Marcel",
+      "Vale",
+      "Lolita",
+      "Chang'e"
+    ]
+  },
+  {
+    "rank": 31,
+    "name": "Zetian",
+    "pick_rate": 1.14,
+    "win_rate": 45.63,
+    "ban_rate": 0.45,
+    "meta_priority": 12.6,
+    "power_rating": 70.1,
+    "ban_weight": 0.45,
+    "counters": [
+      "Balmond",
+      "Lolita",
+      "Natalia",
+      "Aamon",
+      "Ixia"
+    ]
+  },
+  {
+    "rank": 32,
+    "name": "Fredrinn",
+    "pick_rate": 1.12,
+    "win_rate": 55.07,
+    "ban_rate": 3.23,
+    "meta_priority": 15.6,
+    "power_rating": 85.9,
+    "ban_weight": 3.23,
+    "counters": [
+      "Odette",
+      "Yve",
+      "Carmilla",
+      "Zilong",
+      "Chang'e"
+    ]
+  },
+  {
+    "rank": 33,
+    "name": "Moskov",
+    "pick_rate": 1.06,
+    "win_rate": 49.56,
+    "ban_rate": 0.15,
+    "meta_priority": 11.3,
+    "power_rating": 76.7,
+    "ban_weight": 0.15,
+    "counters": [
+      "Lolita",
+      "Roger",
+      "Wanwan",
+      "Carmilla",
+      "Ixia"
+    ]
+  },
+  {
+    "rank": 34,
+    "name": "Alice",
+    "pick_rate": 1.06,
+    "win_rate": 50.05,
+    "ban_rate": 3.64,
+    "meta_priority": 15.3,
+    "power_rating": 77.5,
+    "ban_weight": 3.64,
+    "counters": [
+      "Hilda",
+      "Lolita",
+      "Belerick",
+      "Popol & Kupa",
+      "Minotaur"
+    ]
+  },
+  {
+    "rank": 35,
+    "name": "Kalea",
+    "pick_rate": 1.04,
+    "win_rate": 56.52,
+    "ban_rate": 40.43,
+    "meta_priority": 57.5,
+    "power_rating": 88.4,
+    "ban_weight": 40.43,
+    "counters": [
+      "Nana",
+      "Hylos",
+      "Pharsa",
+      "Layla",
+      "Terizla"
+    ]
+  },
+  {
+    "rank": 36,
+    "name": "Ling",
+    "pick_rate": 1.01,
+    "win_rate": 49.39,
+    "ban_rate": 0.78,
+    "meta_priority": 11.5,
+    "power_rating": 76.4,
+    "ban_weight": 0.78,
+    "counters": [
+      "Roger",
+      "Atlas",
+      "Luo Yi",
+      "Silvanna",
+      "Fanny"
+    ]
+  },
+  {
+    "rank": 37,
+    "name": "Saber",
+    "pick_rate": 1.0,
+    "win_rate": 57.67,
+    "ban_rate": 18.55,
+    "meta_priority": 31.8,
+    "power_rating": 90.3,
+    "ban_weight": 18.55,
+    "counters": [
+      "Faramis",
+      "Hylos",
+      "Harley",
+      "Hanzo",
+      "Fredrinn"
+    ]
+  },
+  {
+    "rank": 38,
+    "name": "Yu Zhong",
+    "pick_rate": 0.96,
+    "win_rate": 48.48,
+    "ban_rate": 0.62,
+    "meta_priority": 10.7,
+    "power_rating": 74.9,
+    "ban_weight": 0.62,
+    "counters": [
+      "Zhask",
+      "Hylos",
+      "Leomord",
+      "Grock",
+      "Zetian"
+    ]
+  },
+  {
+    "rank": 39,
+    "name": "Kaja",
+    "pick_rate": 0.96,
+    "win_rate": 46.98,
+    "ban_rate": 30.01,
+    "meta_priority": 44.5,
+    "power_rating": 72.4,
+    "ban_weight": 30.01,
+    "counters": [
+      "Grock",
+      "Roger",
+      "Pharsa",
+      "Julian",
+      "Natalia"
+    ]
+  },
+  {
+    "rank": 40,
+    "name": "Esmeralda",
+    "pick_rate": 0.96,
+    "win_rate": 47.33,
+    "ban_rate": 2.0,
+    "meta_priority": 12.3,
+    "power_rating": 72.9,
+    "ban_weight": 2.0,
+    "counters": [
+      "Lolita",
+      "Hanzo",
+      "Franco",
+      "Mathilda",
+      "Hanabi"
+    ]
+  },
+  {
+    "rank": 41,
+    "name": "Valir",
+    "pick_rate": 0.93,
+    "win_rate": 50.98,
+    "ban_rate": 4.38,
+    "meta_priority": 14.7,
+    "power_rating": 79.1,
+    "ban_weight": 4.38,
+    "counters": [
+      "Hilda",
+      "Chang'e",
+      "Gatotkaca",
+      "Fredrinn",
+      "Franco"
+    ]
+  },
+  {
+    "rank": 42,
+    "name": "Fanny",
+    "pick_rate": 0.92,
+    "win_rate": 49.33,
+    "ban_rate": 4.92,
+    "meta_priority": 15.2,
+    "power_rating": 76.3,
+    "ban_weight": 4.92,
+    "counters": [
+      "Alpha",
+      "Lylia",
+      "Gord",
+      "Khaleed",
+      "Uranus"
+    ]
+  },
+  {
+    "rank": 43,
+    "name": "Gusion",
+    "pick_rate": 0.92,
+    "win_rate": 48.49,
+    "ban_rate": 0.8,
+    "meta_priority": 10.5,
+    "power_rating": 74.9,
+    "ban_weight": 0.8,
+    "counters": [
+      "Luo Yi",
+      "Vale",
+      "Balmond",
+      "Natalia",
+      "Jawhead"
+    ]
+  },
+  {
+    "rank": 44,
+    "name": "Arlott",
+    "pick_rate": 0.9,
+    "win_rate": 49.78,
+    "ban_rate": 1.15,
+    "meta_priority": 10.6,
+    "power_rating": 77.1,
+    "ban_weight": 1.15,
+    "counters": [
+      "X.Borg",
+      "Roger",
+      "Terizla",
+      "Melissa",
+      "Khufra"
+    ]
+  },
+  {
+    "rank": 45,
+    "name": "Ixia",
+    "pick_rate": 0.88,
+    "win_rate": 54.37,
+    "ban_rate": 1.41,
+    "meta_priority": 10.7,
+    "power_rating": 84.8,
+    "ban_weight": 1.41,
+    "counters": [
+      "Diggie",
+      "Roger",
+      "Lolita",
+      "Zhask",
+      "Uranus"
+    ]
+  },
+  {
+    "rank": 46,
+    "name": "Eudora",
+    "pick_rate": 0.85,
+    "win_rate": 49.77,
+    "ban_rate": 4.86,
+    "meta_priority": 14.3,
+    "power_rating": 77.0,
+    "ban_weight": 4.86,
+    "counters": [
+      "Faramis",
+      "Chip",
+      "Lolita",
+      "Cyclops",
+      "Layla"
+    ]
+  },
+  {
+    "rank": 47,
+    "name": "Novaria",
+    "pick_rate": 0.85,
+    "win_rate": 47.72,
+    "ban_rate": 0.29,
+    "meta_priority": 9.1,
+    "power_rating": 73.6,
+    "ban_weight": 0.29,
+    "counters": [
+      "Lolita",
+      "Uranus",
+      "Luo Yi",
+      "Zilong",
+      "Valentina"
+    ]
+  },
+  {
+    "rank": 48,
+    "name": "Brody",
+    "pick_rate": 0.84,
+    "win_rate": 47.28,
+    "ban_rate": 0.32,
+    "meta_priority": 9.0,
+    "power_rating": 72.9,
+    "ban_weight": 0.32,
+    "counters": [
+      "Balmond",
+      "Baxia",
+      "Dyrroth",
+      "Gord",
+      "Aurora"
+    ]
+  },
+  {
+    "rank": 49,
+    "name": "Natan",
+    "pick_rate": 0.84,
+    "win_rate": 47.81,
+    "ban_rate": 0.4,
+    "meta_priority": 9.1,
+    "power_rating": 73.8,
+    "ban_weight": 0.4,
+    "counters": [
+      "Khaleed",
+      "Sun",
+      "Dyrroth",
+      "Natalia",
+      "Mathilda"
+    ]
+  },
+  {
+    "rank": 50,
+    "name": "Aulus",
+    "pick_rate": 0.82,
+    "win_rate": 54.75,
+    "ban_rate": 4.43,
+    "meta_priority": 13.5,
+    "power_rating": 85.4,
+    "ban_weight": 4.43,
+    "counters": [
+      "Faramis",
+      "Lolita",
+      "Helcurt",
+      "Gatotkaca",
+      "Khaleed"
+    ]
+  },
+  {
+    "rank": 51,
+    "name": "Lapu-Lapu",
+    "pick_rate": 0.82,
+    "win_rate": 46.94,
+    "ban_rate": 0.2,
+    "meta_priority": 8.6,
+    "power_rating": 72.3,
+    "ban_weight": 0.2,
+    "counters": [
+      "Vale",
+      "Vexana",
+      "Terizla",
+      "Popol & Kupa",
+      "Silvanna"
+    ]
+  },
+  {
+    "rank": 52,
+    "name": "Sun",
+    "pick_rate": 0.8,
+    "win_rate": 42.93,
+    "ban_rate": 22.21,
+    "meta_priority": 33.7,
+    "power_rating": 65.6,
+    "ban_weight": 22.21,
+    "counters": [
+      "Luo Yi",
+      "Hayabusa",
+      "Wanwan",
+      "Diggie",
+      "Harley"
+    ]
+  },
+  {
+    "rank": 53,
+    "name": "Lancelot",
+    "pick_rate": 0.77,
+    "win_rate": 44.17,
+    "ban_rate": 1.24,
+    "meta_priority": 9.2,
+    "power_rating": 67.6,
+    "ban_weight": 1.24,
+    "counters": [
+      "Zhask",
+      "Julian",
+      "Argus",
+      "Luo Yi",
+      "Leomord"
+    ]
+  },
+  {
+    "rank": 54,
+    "name": "Estes",
+    "pick_rate": 0.73,
+    "win_rate": 53.9,
+    "ban_rate": 41.06,
+    "meta_priority": 54.6,
+    "power_rating": 84.0,
+    "ban_weight": 41.06,
+    "counters": [
+      "Balmond",
+      "Edith",
+      "Chip",
+      "Roger",
+      "Carmilla"
+    ]
+  },
+  {
+    "rank": 55,
+    "name": "Chou",
+    "pick_rate": 0.73,
+    "win_rate": 45.46,
+    "ban_rate": 0.58,
+    "meta_priority": 8.0,
+    "power_rating": 69.8,
+    "ban_weight": 0.58,
+    "counters": [
+      "Balmond",
+      "Faramis",
+      "Hilda",
+      "Alpha",
+      "Joy"
+    ]
+  },
+  {
+    "rank": 56,
+    "name": "Atlas",
+    "pick_rate": 0.73,
+    "win_rate": 50.59,
+    "ban_rate": 5.31,
+    "meta_priority": 13.5,
+    "power_rating": 78.4,
+    "ban_weight": 5.31,
+    "counters": [
+      "Vale",
+      "Luo Yi",
+      "Diggie",
+      "Baxia",
+      "X.Borg"
+    ]
+  },
+  {
+    "rank": 57,
+    "name": "Claude",
+    "pick_rate": 0.72,
+    "win_rate": 46.21,
+    "ban_rate": 0.05,
+    "meta_priority": 7.3,
+    "power_rating": 71.1,
+    "ban_weight": 0.05,
+    "counters": [
+      "Alpha",
+      "Cecilion",
+      "Balmond",
+      "Fanny",
+      "Leomord"
+    ]
+  },
+  {
+    "rank": 58,
+    "name": "Benedetta",
+    "pick_rate": 0.69,
+    "win_rate": 50.57,
+    "ban_rate": 0.53,
+    "meta_priority": 7.5,
+    "power_rating": 78.4,
+    "ban_weight": 0.53,
+    "counters": [
+      "Silvanna",
+      "Diggie",
+      "X.Borg",
+      "Terizla",
+      "Barats"
+    ]
+  },
+  {
+    "rank": 59,
+    "name": "Tigreal",
+    "pick_rate": 0.69,
+    "win_rate": 43.94,
+    "ban_rate": 0.95,
+    "meta_priority": 8.0,
+    "power_rating": 67.3,
+    "ban_weight": 0.95,
+    "counters": [
+      "Layla",
+      "Hylos",
+      "Julian",
+      "Marcel",
+      "Saber"
+    ]
+  },
+  {
+    "rank": 60,
+    "name": "Zhuxin",
+    "pick_rate": 0.64,
+    "win_rate": 53.51,
+    "ban_rate": 1.04,
+    "meta_priority": 7.5,
+    "power_rating": 83.3,
+    "ban_weight": 1.04,
+    "counters": [
+      "Hilda",
+      "Pharsa",
+      "Terizla",
+      "Alpha",
+      "Hylos"
+    ]
+  },
+  {
+    "rank": 61,
+    "name": "Joy",
+    "pick_rate": 0.64,
+    "win_rate": 52.09,
+    "ban_rate": 1.15,
+    "meta_priority": 7.6,
+    "power_rating": 80.9,
+    "ban_weight": 1.15,
+    "counters": [
+      "Faramis",
+      "Lolita",
+      "Hanabi",
+      "Atlas",
+      "Hylos"
+    ]
+  },
+  {
+    "rank": 62,
+    "name": "Melissa",
+    "pick_rate": 0.63,
+    "win_rate": 55.98,
+    "ban_rate": 0.55,
+    "meta_priority": 6.8,
+    "power_rating": 87.5,
+    "ban_weight": 0.55,
+    "counters": [
+      "Faramis",
+      "Chip",
+      "Aurora",
+      "Uranus",
+      "Alice"
+    ]
+  },
+  {
+    "rank": 63,
+    "name": "Cecilion",
+    "pick_rate": 0.61,
+    "win_rate": 48.99,
+    "ban_rate": 0.07,
+    "meta_priority": 6.1,
+    "power_rating": 75.7,
+    "ban_weight": 0.07,
+    "counters": [
+      "Baxia",
+      "Hanabi",
+      "Vale",
+      "Hilda",
+      "Khaleed"
+    ]
+  },
+  {
+    "rank": 64,
+    "name": "Ruby",
+    "pick_rate": 0.6,
+    "win_rate": 49.26,
+    "ban_rate": 0.17,
+    "meta_priority": 6.1,
+    "power_rating": 76.2,
+    "ban_weight": 0.17,
+    "counters": [
+      "Aurora",
+      "Diggie",
+      "Cici",
+      "Joy",
+      "Faramis"
+    ]
+  },
+  {
+    "rank": 65,
+    "name": "Gloo",
+    "pick_rate": 0.59,
+    "win_rate": 49.2,
+    "ban_rate": 6.0,
+    "meta_priority": 12.6,
+    "power_rating": 76.1,
+    "ban_weight": 6.0,
+    "counters": [
+      "Roger",
+      "Diggie",
+      "Khaleed",
+      "Balmond",
+      "Phoveus"
+    ]
+  },
+  {
+    "rank": 66,
+    "name": "Karina",
+    "pick_rate": 0.59,
+    "win_rate": 46.7,
+    "ban_rate": 5.54,
+    "meta_priority": 12.1,
+    "power_rating": 71.9,
+    "ban_weight": 5.54,
+    "counters": [
+      "Pharsa",
+      "Natalia",
+      "Lolita",
+      "Gatotkaca",
+      "Gusion"
+    ]
+  },
+  {
+    "rank": 67,
+    "name": "Uranus",
+    "pick_rate": 0.59,
+    "win_rate": 51.95,
+    "ban_rate": 0.57,
+    "meta_priority": 6.4,
+    "power_rating": 80.7,
+    "ban_weight": 0.57,
+    "counters": [
+      "Gatotkaca",
+      "Nana",
+      "Luo Yi",
+      "Roger",
+      "Layla"
+    ]
+  },
+  {
+    "rank": 68,
+    "name": "Kimmy",
+    "pick_rate": 0.58,
+    "win_rate": 48.49,
+    "ban_rate": 0.2,
+    "meta_priority": 5.9,
+    "power_rating": 74.9,
+    "ban_weight": 0.2,
+    "counters": [
+      "Edith",
+      "Luo Yi",
+      "Hylos",
+      "Aulus",
+      "Alpha"
+    ]
+  },
+  {
+    "rank": 69,
+    "name": "Minsitthar",
+    "pick_rate": 0.58,
+    "win_rate": 50.0,
+    "ban_rate": 2.08,
+    "meta_priority": 8.0,
+    "power_rating": 77.4,
+    "ban_weight": 2.08,
+    "counters": [
+      "Hanzo",
+      "Baxia",
+      "Gatotkaca",
+      "Balmond",
+      "Hilda"
+    ]
+  },
+  {
+    "rank": 70,
+    "name": "Karrie",
+    "pick_rate": 0.58,
+    "win_rate": 44.37,
+    "ban_rate": 0.71,
+    "meta_priority": 6.4,
+    "power_rating": 68.0,
+    "ban_weight": 0.71,
+    "counters": [
+      "Balmond",
+      "Jawhead",
+      "Chang'e",
+      "Miya",
+      "Yu Zhong"
+    ]
+  },
+  {
+    "rank": 71,
+    "name": "Miya",
+    "pick_rate": 0.57,
+    "win_rate": 47.51,
+    "ban_rate": 0.24,
+    "meta_priority": 5.8,
+    "power_rating": 73.3,
+    "ban_weight": 0.24,
+    "counters": [
+      "Chip",
+      "Gloo",
+      "Zilong",
+      "Hylos",
+      "Roger"
+    ]
+  },
+  {
+    "rank": 72,
+    "name": "Odette",
+    "pick_rate": 0.54,
+    "win_rate": 54.4,
+    "ban_rate": 0.19,
+    "meta_priority": 5.4,
+    "power_rating": 84.8,
+    "ban_weight": 0.19,
+    "counters": [
+      "Cici",
+      "Marcel",
+      "Hilda",
+      "Aamon",
+      "Argus"
+    ]
+  },
+  {
+    "rank": 73,
+    "name": "Mathilda",
+    "pick_rate": 0.5,
+    "win_rate": 48.37,
+    "ban_rate": 2.1,
+    "meta_priority": 7.1,
+    "power_rating": 74.7,
+    "ban_weight": 2.1,
+    "counters": [
+      "Zhask",
+      "Hanzo",
+      "Luo Yi",
+      "Hylos",
+      "Gatotkaca"
+    ]
+  },
+  {
+    "rank": 74,
+    "name": "Diggie",
+    "pick_rate": 0.5,
+    "win_rate": 62.25,
+    "ban_rate": 55.49,
+    "meta_priority": 68.6,
+    "power_rating": 98.0,
+    "ban_weight": 55.49,
+    "counters": [
+      "Terizla",
+      "Natalia",
+      "Jawhead",
+      "Khaleed",
+      "Aulus"
+    ]
+  },
+  {
+    "rank": 75,
+    "name": "Barats",
+    "pick_rate": 0.49,
+    "win_rate": 50.53,
+    "ban_rate": 0.48,
+    "meta_priority": 5.1,
+    "power_rating": 78.3,
+    "ban_weight": 0.48,
+    "counters": [
+      "Faramis",
+      "Roger",
+      "Diggie",
+      "Nolan",
+      "Martis"
+    ]
+  },
+  {
+    "rank": 76,
+    "name": "Aamon",
+    "pick_rate": 0.48,
+    "win_rate": 53.14,
+    "ban_rate": 0.36,
+    "meta_priority": 4.9,
+    "power_rating": 82.7,
+    "ban_weight": 0.36,
+    "counters": [
+      "Balmond",
+      "Alpha",
+      "Nana",
+      "Cici",
+      "Dyrroth"
+    ]
+  },
+  {
+    "rank": 77,
+    "name": "Hayabusa",
+    "pick_rate": 0.47,
+    "win_rate": 45.74,
+    "ban_rate": 0.13,
+    "meta_priority": 4.5,
+    "power_rating": 70.3,
+    "ban_weight": 0.13,
+    "counters": [
+      "Gatotkaca",
+      "Chip",
+      "Khaleed",
+      "Gord",
+      "Grock"
+    ]
+  },
+  {
+    "rank": 78,
+    "name": "Aldous",
+    "pick_rate": 0.46,
+    "win_rate": 54.24,
+    "ban_rate": 0.36,
+    "meta_priority": 4.7,
+    "power_rating": 84.6,
+    "ban_weight": 0.36,
+    "counters": [
+      "Franco",
+      "Helcurt",
+      "Chang'e",
+      "Cyclops",
+      "Argus"
+    ]
+  },
+  {
+    "rank": 79,
+    "name": "Popol & Kupa",
+    "pick_rate": 0.45,
+    "win_rate": 55.16,
+    "ban_rate": 0.29,
+    "meta_priority": 4.5,
+    "power_rating": 86.1,
+    "ban_weight": 0.29,
+    "counters": [
+      "Lolita",
+      "Hilda",
+      "Vale",
+      "Diggie",
+      "Roger"
+    ]
+  },
+  {
+    "rank": 80,
+    "name": "Dyrroth",
+    "pick_rate": 0.44,
+    "win_rate": 48.53,
+    "ban_rate": 0.19,
+    "meta_priority": 4.2,
+    "power_rating": 75.0,
+    "ban_weight": 0.19,
+    "counters": [
+      "Roger",
+      "Balmond",
+      "Layla",
+      "Marcel",
+      "Cyclops"
+    ]
+  },
+  {
+    "rank": 81,
+    "name": "Valentina",
+    "pick_rate": 0.44,
+    "win_rate": 47.9,
+    "ban_rate": 0.19,
+    "meta_priority": 4.2,
+    "power_rating": 73.9,
+    "ban_weight": 0.19,
+    "counters": [
+      "Roger",
+      "Chang'e",
+      "Yu Zhong",
+      "Fanny",
+      "Ixia"
+    ]
+  },
+  {
+    "rank": 82,
+    "name": "Hanabi",
+    "pick_rate": 0.42,
+    "win_rate": 44.71,
+    "ban_rate": 0.17,
+    "meta_priority": 4.0,
+    "power_rating": 68.5,
+    "ban_weight": 0.17,
+    "counters": [
+      "Lolita",
+      "Faramis",
+      "Martis",
+      "Yi Sun-shin",
+      "Lylia"
+    ]
+  },
+  {
+    "rank": 83,
+    "name": "Phoveus",
+    "pick_rate": 0.42,
+    "win_rate": 49.55,
+    "ban_rate": 0.69,
+    "meta_priority": 4.6,
+    "power_rating": 76.7,
+    "ban_weight": 0.69,
+    "counters": [
+      "Nolan",
+      "Natalia",
+      "Wanwan",
+      "Faramis",
+      "Chip"
+    ]
+  },
+  {
+    "rank": 84,
+    "name": "Lylia",
+    "pick_rate": 0.42,
+    "win_rate": 45.83,
+    "ban_rate": 0.06,
+    "meta_priority": 3.9,
+    "power_rating": 70.4,
+    "ban_weight": 0.06,
+    "counters": [
+      "Johnson",
+      "Carmilla",
+      "Pharsa",
+      "Diggie",
+      "Benedetta"
+    ]
+  },
+  {
+    "rank": 85,
+    "name": "Harith",
+    "pick_rate": 0.41,
+    "win_rate": 52.38,
+    "ban_rate": 0.1,
+    "meta_priority": 3.8,
+    "power_rating": 81.4,
+    "ban_weight": 0.1,
+    "counters": [
+      "Hilda",
+      "Aulus",
+      "Ixia",
+      "Gloo",
+      "Aldous"
+    ]
+  },
+  {
+    "rank": 86,
+    "name": "Yin",
+    "pick_rate": 0.39,
+    "win_rate": 49.06,
+    "ban_rate": 0.3,
+    "meta_priority": 3.8,
+    "power_rating": 75.9,
+    "ban_weight": 0.3,
+    "counters": [
+      "Edith",
+      "Hilda",
+      "Khaleed",
+      "Miya",
+      "Phoveus"
+    ]
+  },
+  {
+    "rank": 87,
+    "name": "Masha",
+    "pick_rate": 0.38,
+    "win_rate": 49.62,
+    "ban_rate": 9.12,
+    "meta_priority": 13.8,
+    "power_rating": 76.8,
+    "ban_weight": 9.12,
+    "counters": [
+      "Yve",
+      "Faramis",
+      "Vale",
+      "Franco",
+      "Phoveus"
+    ]
+  },
+  {
+    "rank": 88,
+    "name": "Johnson",
+    "pick_rate": 0.38,
+    "win_rate": 50.55,
+    "ban_rate": 1.86,
+    "meta_priority": 5.5,
+    "power_rating": 78.4,
+    "ban_weight": 1.86,
+    "counters": [
+      "Helcurt",
+      "Harith",
+      "Vale",
+      "Balmond",
+      "Gusion"
+    ]
+  },
+  {
+    "rank": 89,
+    "name": "Thamuz",
+    "pick_rate": 0.38,
+    "win_rate": 46.55,
+    "ban_rate": 0.26,
+    "meta_priority": 3.6,
+    "power_rating": 71.6,
+    "ban_weight": 0.26,
+    "counters": [
+      "Yve",
+      "Natalia",
+      "Silvanna",
+      "Jawhead",
+      "Masha"
+    ]
+  },
+  {
+    "rank": 90,
+    "name": "Marcel",
+    "pick_rate": 0.37,
+    "win_rate": 49.05,
+    "ban_rate": 84.09,
+    "meta_priority": 100.0,
+    "power_rating": 75.8,
+    "ban_weight": 84.09,
+    "counters": [
+      "Chip",
+      "Nana",
+      "Sun",
+      "Joy",
+      "Thamuz"
+    ]
+  },
+  {
+    "rank": 91,
+    "name": "Franco",
+    "pick_rate": 0.36,
+    "win_rate": 39.34,
+    "ban_rate": 0.86,
+    "meta_priority": 4.1,
+    "power_rating": 59.5,
+    "ban_weight": 0.86,
+    "counters": [
+      "Silvanna",
+      "Lolita",
+      "Hilda",
+      "Zhask",
+      "Akai"
+    ]
+  },
+  {
+    "rank": 92,
+    "name": "Irithel",
+    "pick_rate": 0.35,
+    "win_rate": 47.35,
+    "ban_rate": 0.04,
+    "meta_priority": 3.0,
+    "power_rating": 73.0,
+    "ban_weight": 0.04,
+    "counters": [
+      "Leomord",
+      "Lolita",
+      "Vale",
+      "Hylos",
+      "Melissa"
+    ]
+  },
+  {
+    "rank": 93,
+    "name": "Aurora",
+    "pick_rate": 0.34,
+    "win_rate": 45.7,
+    "ban_rate": 0.03,
+    "meta_priority": 2.9,
+    "power_rating": 70.2,
+    "ban_weight": 0.03,
+    "counters": [
+      "Lolita",
+      "Balmond",
+      "Khaleed",
+      "Chip",
+      "Chang'e"
+    ]
+  },
+  {
+    "rank": 94,
+    "name": "Leomord",
+    "pick_rate": 0.34,
+    "win_rate": 48.62,
+    "ban_rate": 0.08,
+    "meta_priority": 3.0,
+    "power_rating": 75.1,
+    "ban_weight": 0.08,
+    "counters": [
+      "Faramis",
+      "Vale",
+      "Arlott",
+      "Paquito",
+      "Roger"
+    ]
+  },
+  {
+    "rank": 95,
+    "name": "Alucard",
+    "pick_rate": 0.34,
+    "win_rate": 49.89,
+    "ban_rate": 0.11,
+    "meta_priority": 3.0,
+    "power_rating": 77.2,
+    "ban_weight": 0.11,
+    "counters": [
+      "Gatotkaca",
+      "Cyclops",
+      "Uranus",
+      "Baxia",
+      "Faramis"
+    ]
+  },
+  {
+    "rank": 96,
+    "name": "Bane",
+    "pick_rate": 0.32,
+    "win_rate": 49.78,
+    "ban_rate": 0.1,
+    "meta_priority": 2.8,
+    "power_rating": 77.1,
+    "ban_weight": 0.1,
+    "counters": [
+      "Wanwan",
+      "Hylos",
+      "Pharsa",
+      "Luo Yi",
+      "Helcurt"
+    ]
+  },
+  {
+    "rank": 97,
+    "name": "Cyclops",
+    "pick_rate": 0.32,
+    "win_rate": 46.19,
+    "ban_rate": 0.05,
+    "meta_priority": 2.7,
+    "power_rating": 71.0,
+    "ban_weight": 0.05,
+    "counters": [
+      "Chip",
+      "Zhask",
+      "Benedetta",
+      "Cici",
+      "Gord"
+    ]
+  },
+  {
+    "rank": 98,
+    "name": "Julian",
+    "pick_rate": 0.31,
+    "win_rate": 43.1,
+    "ban_rate": 0.06,
+    "meta_priority": 2.6,
+    "power_rating": 65.8,
+    "ban_weight": 0.06,
+    "counters": [
+      "Gatotkaca",
+      "Chang'e",
+      "Aldous",
+      "Diggie",
+      "Marcel"
+    ]
+  },
+  {
+    "rank": 99,
+    "name": "Vexana",
+    "pick_rate": 0.31,
+    "win_rate": 42.32,
+    "ban_rate": 0.03,
+    "meta_priority": 2.6,
+    "power_rating": 64.5,
+    "ban_weight": 0.03,
+    "counters": [
+      "Chang'e",
+      "Balmond",
+      "Lolita",
+      "Franco",
+      "Julian"
+    ]
+  },
+  {
+    "rank": 100,
+    "name": "Harley",
+    "pick_rate": 0.3,
+    "win_rate": 47.94,
+    "ban_rate": 0.11,
+    "meta_priority": 2.5,
+    "power_rating": 74.0,
+    "ban_weight": 0.11,
+    "counters": [
+      "Faramis",
+      "Layla",
+      "Gatotkaca",
+      "Nana",
+      "Martis"
+    ]
+  },
+  {
+    "rank": 101,
+    "name": "Cici",
+    "pick_rate": 0.3,
+    "win_rate": 45.89,
+    "ban_rate": 0.11,
+    "meta_priority": 2.5,
+    "power_rating": 70.5,
+    "ban_weight": 0.11,
+    "counters": [
+      "Edith",
+      "Nana",
+      "Khaleed",
+      "Yin",
+      "Terizla"
+    ]
+  },
+  {
+    "rank": 102,
+    "name": "Martis",
+    "pick_rate": 0.3,
+    "win_rate": 44.48,
+    "ban_rate": 0.07,
+    "meta_priority": 2.5,
+    "power_rating": 68.2,
+    "ban_weight": 0.07,
+    "counters": [
+      "Hilda",
+      "Vexana",
+      "Pharsa",
+      "Cyclops",
+      "Cici"
+    ]
+  },
+  {
+    "rank": 103,
+    "name": "Gord",
+    "pick_rate": 0.3,
+    "win_rate": 50.88,
+    "ban_rate": 0.03,
+    "meta_priority": 2.4,
+    "power_rating": 78.9,
+    "ban_weight": 0.03,
+    "counters": [
+      "Roger",
+      "Leomord",
+      "Yve",
+      "Ixia",
+      "Odette"
+    ]
+  },
+  {
+    "rank": 104,
+    "name": "Zilong",
+    "pick_rate": 0.29,
+    "win_rate": 42.11,
+    "ban_rate": 0.22,
+    "meta_priority": 2.5,
+    "power_rating": 64.2,
+    "ban_weight": 0.22,
+    "counters": [
+      "Julian",
+      "Edith",
+      "X.Borg",
+      "Hanzo",
+      "Vale"
+    ]
+  },
+  {
+    "rank": 105,
+    "name": "Hanzo",
+    "pick_rate": 0.28,
+    "win_rate": 46.04,
+    "ban_rate": 0.54,
+    "meta_priority": 2.8,
+    "power_rating": 70.8,
+    "ban_weight": 0.54,
+    "counters": [
+      "Roger",
+      "Alpha",
+      "Grock",
+      "Nana",
+      "Wanwan"
+    ]
+  },
+  {
+    "rank": 106,
+    "name": "Helcurt",
+    "pick_rate": 0.27,
+    "win_rate": 47.81,
+    "ban_rate": 0.61,
+    "meta_priority": 2.8,
+    "power_rating": 73.8,
+    "ban_weight": 0.61,
+    "counters": [
+      "Lolita",
+      "Hylos",
+      "Zhuxin",
+      "Aamon",
+      "Leomord"
+    ]
+  },
+  {
+    "rank": 107,
+    "name": "X.Borg",
+    "pick_rate": 0.26,
+    "win_rate": 44.36,
+    "ban_rate": 0.15,
+    "meta_priority": 2.1,
+    "power_rating": 68.0,
+    "ban_weight": 0.15,
+    "counters": [
+      "Lolita",
+      "Marcel",
+      "Aurora",
+      "Hylos",
+      "Arlott"
+    ]
+  },
+  {
+    "rank": 108,
+    "name": "Terizla",
+    "pick_rate": 0.26,
+    "win_rate": 46.4,
+    "ban_rate": 0.03,
+    "meta_priority": 2.0,
+    "power_rating": 71.4,
+    "ban_weight": 0.03,
+    "counters": [
+      "Balmond",
+      "Baxia",
+      "Lolita",
+      "Chang'e",
+      "Silvanna"
+    ]
+  },
+  {
+    "rank": 109,
+    "name": "Jawhead",
+    "pick_rate": 0.25,
+    "win_rate": 47.5,
+    "ban_rate": 0.09,
+    "meta_priority": 1.9,
+    "power_rating": 73.2,
+    "ban_weight": 0.09,
+    "counters": [
+      "Balmond",
+      "Gatotkaca",
+      "Valentina",
+      "Julian",
+      "Paquito"
+    ]
+  },
+  {
+    "rank": 110,
+    "name": "Edith",
+    "pick_rate": 0.24,
+    "win_rate": 50.82,
+    "ban_rate": 0.08,
+    "meta_priority": 1.8,
+    "power_rating": 78.8,
+    "ban_weight": 0.08,
+    "counters": [
+      "Lolita",
+      "Vale",
+      "Khaleed",
+      "Harith",
+      "Odette"
+    ]
+  },
+  {
+    "rank": 111,
+    "name": "Grock",
+    "pick_rate": 0.23,
+    "win_rate": 47.45,
+    "ban_rate": 0.19,
+    "meta_priority": 1.8,
+    "power_rating": 73.2,
+    "ban_weight": 0.19,
+    "counters": [
+      "Zhask",
+      "Gatotkaca",
+      "Yin",
+      "Minsitthar",
+      "Nana"
+    ]
+  },
+  {
+    "rank": 112,
+    "name": "Natalia",
+    "pick_rate": 0.23,
+    "win_rate": 55.26,
+    "ban_rate": 1.07,
+    "meta_priority": 2.8,
+    "power_rating": 86.3,
+    "ban_weight": 1.07,
+    "counters": [
+      "Zhask",
+      "Yve",
+      "Hanzo",
+      "Terizla",
+      "Hanabi"
+    ]
+  },
+  {
+    "rank": 113,
+    "name": "Silvanna",
+    "pick_rate": 0.22,
+    "win_rate": 48.38,
+    "ban_rate": 0.08,
+    "meta_priority": 1.6,
+    "power_rating": 74.7,
+    "ban_weight": 0.08,
+    "counters": [
+      "Khaleed",
+      "Balmond",
+      "Dyrroth",
+      "Melissa",
+      "Aamon"
+    ]
+  },
+  {
+    "rank": 114,
+    "name": "Pharsa",
+    "pick_rate": 0.22,
+    "win_rate": 50.07,
+    "ban_rate": 0.01,
+    "meta_priority": 1.5,
+    "power_rating": 77.5,
+    "ban_weight": 0.01,
+    "counters": [
+      "Julian",
+      "Balmond",
+      "Vale",
+      "Roger",
+      "Faramis"
+    ]
+  },
+  {
+    "rank": 115,
+    "name": "Layla",
+    "pick_rate": 0.21,
+    "win_rate": 41.93,
+    "ban_rate": 0.23,
+    "meta_priority": 1.6,
+    "power_rating": 63.9,
+    "ban_weight": 0.23,
+    "counters": [
+      "Lolita",
+      "Edith",
+      "Balmond",
+      "Vale",
+      "Rafaela"
+    ]
+  },
+  {
+    "rank": 116,
+    "name": "Nana",
+    "pick_rate": 0.21,
+    "win_rate": 39.28,
+    "ban_rate": 0.15,
+    "meta_priority": 1.5,
+    "power_rating": 59.4,
+    "ban_weight": 0.15,
+    "counters": [
+      "Roger",
+      "Gatotkaca",
+      "Chang'e",
+      "Lolita",
+      "Arlott"
+    ]
+  },
+  {
+    "rank": 117,
+    "name": "Wanwan",
+    "pick_rate": 0.2,
+    "win_rate": 44.76,
+    "ban_rate": 0.14,
+    "meta_priority": 1.4,
+    "power_rating": 68.6,
+    "ban_weight": 0.14,
+    "counters": [
+      "Baxia",
+      "Lolita",
+      "Helcurt",
+      "Odette",
+      "Edith"
+    ]
+  },
+  {
+    "rank": 118,
+    "name": "Akai",
+    "pick_rate": 0.19,
+    "win_rate": 46.74,
+    "ban_rate": 0.2,
+    "meta_priority": 1.4,
+    "power_rating": 72.0,
+    "ban_weight": 0.2,
+    "counters": [
+      "Gatotkaca",
+      "Hilda",
+      "Zilong",
+      "Nana",
+      "Khaleed"
+    ]
+  },
+  {
+    "rank": 119,
+    "name": "Baxia",
+    "pick_rate": 0.17,
+    "win_rate": 52.54,
+    "ban_rate": 0.1,
+    "meta_priority": 1.0,
+    "power_rating": 81.7,
+    "ban_weight": 0.1,
+    "counters": [
+      "Dyrroth",
+      "Gatotkaca",
+      "Kalea",
+      "Edith",
+      "Jawhead"
+    ]
+  },
+  {
+    "rank": 120,
+    "name": "Yve",
+    "pick_rate": 0.17,
+    "win_rate": 53.61,
+    "ban_rate": 0.02,
+    "meta_priority": 0.9,
+    "power_rating": 83.5,
+    "ban_weight": 0.02,
+    "counters": [
+      "X.Borg",
+      "Alpha",
+      "Vexana",
+      "Hilda",
+      "Julian"
+    ]
+  },
+  {
+    "rank": 121,
+    "name": "Chang'e",
+    "pick_rate": 0.17,
+    "win_rate": 42.81,
+    "ban_rate": 0.02,
+    "meta_priority": 0.9,
+    "power_rating": 65.4,
+    "ban_weight": 0.02,
+    "counters": [
+      "Yve",
+      "Chip",
+      "Selena",
+      "Franco",
+      "Pharsa"
+    ]
+  },
+  {
+    "rank": 122,
+    "name": "Alpha",
+    "pick_rate": 0.16,
+    "win_rate": 39.83,
+    "ban_rate": 0.04,
+    "meta_priority": 0.8,
+    "power_rating": 60.4,
+    "ban_weight": 0.04,
+    "counters": [
+      "Faramis",
+      "Aulus",
+      "Hanabi",
+      "Gloo",
+      "Hylos"
+    ]
+  },
+  {
+    "rank": 123,
+    "name": "Zhask",
+    "pick_rate": 0.15,
+    "win_rate": 47.62,
+    "ban_rate": 0.03,
+    "meta_priority": 0.7,
+    "power_rating": 73.4,
+    "ban_weight": 0.03,
+    "counters": [
+      "Baxia",
+      "Nana",
+      "Gatotkaca",
+      "Chip",
+      "Ixia"
+    ]
+  },
+  {
+    "rank": 124,
+    "name": "Chip",
+    "pick_rate": 0.15,
+    "win_rate": 56.48,
+    "ban_rate": 1.8,
+    "meta_priority": 2.8,
+    "power_rating": 88.3,
+    "ban_weight": 1.8,
+    "counters": [
+      "Luo Yi",
+      "Aulus",
+      "Gatotkaca",
+      "Alpha",
+      "Chou"
+    ]
+  },
+  {
+    "rank": 125,
+    "name": "Hylos",
+    "pick_rate": 0.14,
+    "win_rate": 45.66,
+    "ban_rate": 0.03,
+    "meta_priority": 0.6,
+    "power_rating": 70.1,
+    "ban_weight": 0.03,
+    "counters": [
+      "Layla",
+      "Thamuz",
+      "Yve",
+      "Hanzo",
+      "Esmeralda"
+    ]
+  },
+  {
+    "rank": 126,
+    "name": "Vale",
+    "pick_rate": 0.14,
+    "win_rate": 47.85,
+    "ban_rate": 0.01,
+    "meta_priority": 0.6,
+    "power_rating": 73.8,
+    "ban_weight": 0.01,
+    "counters": [
+      "Faramis",
+      "Hylos",
+      "Luo Yi",
+      "Diggie",
+      "Gord"
+    ]
+  },
+  {
+    "rank": 127,
+    "name": "Gatotkaca",
+    "pick_rate": 0.13,
+    "win_rate": 44.41,
+    "ban_rate": 0.04,
+    "meta_priority": 0.5,
+    "power_rating": 68.0,
+    "ban_weight": 0.04,
+    "counters": [
+      "Edith",
+      "Wanwan",
+      "Vexana",
+      "Faramis",
+      "Aamon"
+    ]
+  },
+  {
+    "rank": 128,
+    "name": "Khaleed",
+    "pick_rate": 0.12,
+    "win_rate": 46.43,
+    "ban_rate": 0.04,
+    "meta_priority": 0.4,
+    "power_rating": 71.4,
+    "ban_weight": 0.04,
+    "counters": [
+      "Faramis",
+      "Vale",
+      "Grock",
+      "Helcurt",
+      "Dyrroth"
+    ]
+  },
+  {
+    "rank": 129,
+    "name": "Faramis",
+    "pick_rate": 0.11,
+    "win_rate": 48.29,
+    "ban_rate": 0.16,
+    "meta_priority": 0.4,
+    "power_rating": 74.6,
+    "ban_weight": 0.16,
+    "counters": [
+      "Roger",
+      "Martis",
+      "Zhask",
+      "Jawhead",
+      "Zilong"
+    ]
+  },
+  {
+    "rank": 130,
+    "name": "Hilda",
+    "pick_rate": 0.1,
+    "win_rate": 41.17,
+    "ban_rate": 0.19,
+    "meta_priority": 0.3,
+    "power_rating": 62.6,
+    "ban_weight": 0.19,
+    "counters": [
+      "Balmond",
+      "Nana",
+      "Faramis",
+      "Hylos",
+      "Melissa"
+    ]
+  },
+  {
+    "rank": 131,
+    "name": "Roger",
+    "pick_rate": 0.1,
+    "win_rate": 39.83,
+    "ban_rate": 0.02,
+    "meta_priority": 0.1,
+    "power_rating": 60.4,
+    "ban_weight": 0.02,
+    "counters": [
+      "Chip",
+      "Gatotkaca",
+      "Chang'e",
+      "Hilda",
+      "Edith"
+    ]
+  },
+  {
+    "rank": 132,
+    "name": "Lolita",
+    "pick_rate": 0.1,
+    "win_rate": 53.45,
+    "ban_rate": 0.26,
+    "meta_priority": 0.4,
+    "power_rating": 83.2,
+    "ban_weight": 0.26,
+    "counters": [
+      "Alpha",
+      "Gatotkaca",
+      "Harley",
+      "Gord",
+      "Masha"
+    ]
+  },
+  {
+    "rank": 133,
+    "name": "Luo Yi",
+    "pick_rate": 0.09,
+    "win_rate": 46.25,
+    "ban_rate": 0.01,
+    "meta_priority": 0.0,
+    "power_rating": 71.1,
+    "ban_weight": 0.01,
+    "counters": [
+      "Dyrroth",
+      "Natalia",
+      "Aurora",
+      "Khaleed",
+      "Terizla"
+    ]
+  },
+  {
+    "rank": 134,
+    "name": "Balmond",
+    "pick_rate": 0.09,
+    "win_rate": 36.64,
+    "ban_rate": 0.06,
+    "meta_priority": 0.1,
+    "power_rating": 55.0,
+    "ban_weight": 0.06,
+    "counters": [
+      "Luo Yi",
+      "Natalia",
+      "Gatotkaca",
+      "Helcurt",
+      "Marcel"
+    ]
+  }
+]

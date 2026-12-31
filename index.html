@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOD Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="screen auth-arena">
+    <div class="auth-topbar">
+      <span>LOD Manager</span>
+      <span>Local Save</span>
+    </div>
+
+    <div class="auth-main">
+      <div class="auth-card">
+        <!-- LOGO: ganti src="assets/logo.png" dengan file gambarmu nanti -->
+        <div class="auth-logo">
+          <img
+            id="login-logo"
+            src="assets/logo.png"
+            alt="Logo LOD Manager"
+            onload="this.parentElement.classList.add('has-img')"
+            onerror="this.parentElement.classList.remove('has-img')"
+          >
+          <div class="auth-logo-fallback" aria-hidden="true">LOD</div>
+        </div>
+
+        <h1 class="auth-title">LOD Manager</h1>
+        <p class="auth-subtitle">Esports Simulator</p>
+        <div class="auth-divider"></div>
+
+        <!-- FORM LOGIN -->
+        <div id="form-login" class="auth-form">
+          <div class="auth-field">
+            <label class="auth-label" for="user">Username</label>
+            <input id="user" placeholder="Username" autocomplete="username">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="pass">Password</label>
+            <input id="pass" type="password" placeholder="Password" autocomplete="current-password">
+          </div>
+          <button class="auth-btn" data-act="login">Masuk</button>
+          <p id="msg" class="auth-msg" role="alert"></p>
+          <p class="auth-switch">Belum punya akun? <a href="#" id="to-register">Buat akun</a></p>
+        </div>
+
+        <!-- FORM REGISTER (TERPISAH) -->
+        <div id="form-register" class="auth-form hidden">
+          <div class="auth-field">
+            <label class="auth-label" for="reg-user">Username Baru</label>
+            <input id="reg-user" placeholder="Username baru" autocomplete="off">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-pass">Password Baru</label>
+            <input id="reg-pass" type="password" placeholder="Password baru" autocomplete="new-password">
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="reg-pass2">Ulangi Password</label>
+            <input id="reg-pass2" type="password" placeholder="Ulangi password" autocomplete="new-password">
+          </div>
+          <button class="auth-btn" data-act="register">Daftar</button>
+          <p id="reg-msg" class="auth-msg" role="alert"></p>
+          <p class="auth-switch">Sudah punya akun? <a href="#" id="to-login">Masuk</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilih mode, coach, dan tim diisi oleh game.js -->
+  <section id="setup" class="screen center" hidden></section>
+
+  <section id="dash" class="screen" hidden>
+    <aside>
+      <strong class="brand">LOD Manager</strong>
+      <nav id="nav"></nav>
+      <div class="aside-foot">
+        <div id="save-status" class="save-status">Slot 1</div>
+        <button data-act="save-game" class="btn-save-game">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+          Save Game
+        </button>
+        <button data-act="menu" class="ghost">Menu awal</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header id="top"></header>
+      <main id="view"></main>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

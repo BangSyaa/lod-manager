@@ -1,0 +1,9655 @@
+:root {
+  color-scheme: dark;
+  --bg: #161a2b; --panel: #1f2439; --line: #333a58;
+  --text: #e8eaf6; --muted: #9aa1c0; --gold: #f2b84b; --cyan: #4fd1d9; --red: #ef6f7a;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--text); font: 15px/1.5 Barlow, system-ui, sans-serif; }
+h1, h2, h3, .brand, .score { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; line-height: 1.2; }
+h2, h3 { margin-bottom: 12px; }
+
+button, input, select { font: inherit; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; background: var(--panel); }
+button { background: var(--gold); border-color: var(--gold); color: #1b1606; font-weight: 600; cursor: pointer; }
+button.ghost { background: none; color: var(--text); border-color: var(--line); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.center { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.box { width: min(360px, 100%); display: grid; gap: 12px; text-align: center; }
+.wide { width: min(900px, 100%); text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.muted { color: var(--muted); }
+.warn { color: var(--red); font-weight: 600; }
+
+/* Avatar/logo: inisial di belakang, gambar menimpa jika file ada */
+.av { position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--line); font-size: 11px; font-weight: 600; vertical-align: middle; }
+.av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.av.big { width: 72px; height: 72px; font-size: 20px; }
+
+#dash { display: grid; grid-template-columns: 200px 1fr; min-height: 100vh; }
+aside { background: var(--panel); border-right: 1px solid var(--line); padding: 16px 10px; display: flex; flex-direction: column; gap: 14px; }
+.brand { font-size: 21px; color: var(--gold); }
+nav { display: grid; gap: 4px; }
+nav button { text-align: left; background: none; border-color: transparent; color: var(--muted); }
+nav button.on { background: var(--bg); color: var(--text); border-left: 3px solid var(--gold); }
+.main { min-width: 0; }
+header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+main { padding: 20px; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+tr.me { background: #f2b84b1c; }
+
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.day { min-height: 76px; border: 1px solid var(--line); border-radius: 4px; padding: 4px; font-size: 12px; }
+.day.l1 { border-top: 3px solid var(--cyan); }
+.day.l2 { border-top: 3px solid var(--red); }
+.day.match { background: var(--panel); border-color: var(--gold); }
+.day.now { outline: 2px solid var(--text); }
+
+.score { font-size: 34px; color: var(--gold); }
+.heroes { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+#feed { max-height: 280px; overflow-y: auto; }
+#feed p { padding: 5px 0; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 720px) {
+  #dash { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  nav { display: flex; overflow-x: auto; }
+  nav button { white-space: nowrap; }
+  main { padding: 12px; }
+  .day { min-height: 56px; font-size: 10px; }
+}
+
+.hidden {
+  display: none !important;
+}
+
+#form-login,
+#form-register {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+#form-login input,
+#form-register input,
+#form-login button,
+#form-register button {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-switch {
+  font-size: 13px;
+  color: #9aa4b2;
+  margin-top: 6px;
+}
+
+.auth-switch a {
+  color: #f6c050;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+/* 1. Sembunyikan huruf inisial kalau gambar berhasil dimuat */
+.av:has(img) {
+  color: transparent;
+  font-size: 0;
+}
+
+/* 2. Supaya logo tidak terpotong & tetap rapi di dalam lingkaran */
+.av img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+/* ---------- Perbesar Ukuran Tampilan (Avatar, Nama, Tabel, Header) ---------- */
+
+#top .av {
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+}
+
+/* Foto & inisial pemain di tabel */
+table .av {
+  width: 85px;
+  height: 85px;
+  font-size: 34px;
+}
+
+table .av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Teks & jarak baris di tabel */
+table {
+  font-size: 18px;
+}
+th {
+  font-size: 14px;
+  padding: 14px 12px;
+}
+td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+/* Menu samping (sidebar) */
+#nav button {
+  font-size: 16px;
+  padding: 12px 16px;
+}
+#brand {
+  font-size: 20px;
+}
+
+/* Dropdown "Lima inti" & judul halaman */
+#view h2 {
+  font-size: 26px;
+}
+#view select,
+#view button {
+  font-size: 15px;
+  padding: 9px 12px;
+}
+
+/* Khusus logo tim (Klasemen & tempat lain yang pakai gambar dari folder teams) */
+table .av:has(img[src*="assets/teams/"]) {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+/* Pastikan logo tim tidak terpotong */
+table .av img[src*="assets/teams/"] {
+  object-fit: contain;
+}
+
+/* ---------- Dashboard Menu Home ---------- */
+.home-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Banner Pertandingan Berikutnya */
+.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 20px 24px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 197, 66, 0.25);
+  background:
+    radial-gradient(ellipse at 18% 25%, rgba(245, 197, 66, 0.28), transparent 52%),
+    radial-gradient(ellipse at 82% 25%, rgba(245, 197, 66, 0.28), transparent 52%),
+    linear-gradient(180deg, #1b2238 0%, #101524 100%);
+  text-align: center;
+}
+
+.hero-badge {
+  background: #f5c542;
+  color: #111625;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  padding: 6px 20px;
+  border-radius: 6px;
+}
+
+.hero-matchup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  width: 100%;
+  margin: 4px 0;
+}
+
+.hero-team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+}
+
+.hero-team .av {
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  font-size: 28px;
+}
+
+.hero-team .av:has(img) {
+  background: transparent;
+  border: none;
+  font-size: 0;
+}
+
+.hero-team .av img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-team strong {
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.hero-vs {
+  font-size: 32px;
+  font-weight: 900;
+  font-style: italic;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(245, 197, 66, 0.45);
+}
+
+.hero-date {
+  margin: 0;
+  font-size: 15px;
+  color: #d6dbea;
+}
+
+.hero-btn {
+  background: #f5c542;
+  color: #111625;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 38px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Grid 2 Kolom (Klasemen & Berita) */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 16px;
+}
+
+.home-card {
+  margin: 0;
+  padding: 16px 18px;
+}
+
+.home-card.clickable:hover {
+  border-color: rgba(245, 197, 66, 0.45);
+}
+
+.home-title {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #f4f6fb;
+}
+
+/* Mini Klasemen (override ukuran tabel besar) */
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mini-table th {
+  font-size: 12px;
+  padding: 8px 6px;
+  color: #9aa4bf;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mini-table td {
+  font-size: 14px;
+  padding: 8px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mini-table tr.is-me td {
+  background: rgba(245, 197, 66, 0.14);
+  font-weight: 700;
+}
+
+.mini-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mini-table .av,
+.mini-table .av:has(img[src*="assets/teams/"]) {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.mini-table .av:has(img) {
+  background: transparent;
+  font-size: 0;
+}
+
+.mini-table .av img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mini-pts {
+  text-align: right !important;
+  font-weight: 700;
+  width: 48px;
+}
+
+/* Berita Tim */
+.news-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.news-banner {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+  height: 145px;
+  padding: 12px 12px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(245, 197, 66, 0.25), transparent 65%),
+    linear-gradient(135deg, #1d243b, #0e1320);
+}
+
+.news-banner .av {
+  width: 150px;
+  height: 145px;
+  border-radius: 8px 8px 0 0;
+  font-size: 26px;
+}
+
+.news-banner .av:has(img) {
+  background: transparent;
+  font-size: 0;
+}
+
+.news-banner .av img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.news-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.news-headline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.news-arrow {
+  font-size: 22px;
+  color: #f5c542;
+}
+
+.news-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: #c7cee0;
+}
+
+.news-stats span {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Performa 5 Pertandingan Terakhir */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.form-box .av {
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+}
+
+.form-box .av:has(img) {
+  background: transparent;
+  font-size: 0;
+}
+
+.form-box .av img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.form-tag {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+}
+
+.form-tag.win { background: #3aa757; }
+.form-tag.lose { background: #d64545; }
+
+.form-score {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-empty {
+  grid-column: 1 / -1;
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 760px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-matchup {
+    gap: 20px;
+  }
+  .hero-team .av {
+    width: 68px;
+    height: 68px;
+  }
+  .form-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Peringkat Tim di Banner Home ---------- */
+.hero-matchup {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 36px;
+}
+
+.hero-side {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.hero-side.left {
+  justify-content: flex-end;
+}
+
+.hero-side.right {
+  justify-content: flex-start;
+}
+
+.hero-rank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 197, 66, 0.3);
+  min-width: 96px;
+}
+
+.hero-rank-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #c7cee0;
+}
+
+.hero-rank-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: #f5c542;
+  line-height: 1.1;
+}
+
+/* Responsif di layar kecil */
+@media (max-width: 760px) {
+  .hero-matchup {
+    gap: 14px;
+  }
+  .hero-side {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-side.left {
+    flex-direction: column-reverse;
+  }
+  .hero-rank {
+    margin-top: 0;
+    padding: 4px 12px;
+    min-width: auto;
+  }
+  .hero-rank-num {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Draft 10 Ban & Penempatan Hero ---------- */
+.draft-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 18px;
+  margin: 8px 0 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.draft-info p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.assign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.assign-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .draft-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Draft Bergaya MPL & Grid Hero Bergambar ---------- */
+.draft-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.draft-board {
+  display: grid;
+  grid-template-columns: 1fr 195px 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.dp-panel {
+  background: #141928;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dp-head strong {
+  display: block;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.dp-head span {
+  font-size: 12px;
+  color: #9aa4bf;
+}
+
+.dp-bans {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dp-ban {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0d1220;
+}
+
+.dp-ban.is-empty {
+  display: grid;
+  place-items: center;
+  color: #5c6580;
+  font-size: 14px;
+}
+
+.dp-ban.is-active {
+  border: 1px dashed #f5c542;
+  background: rgba(245, 197, 66, 0.12);
+}
+
+.dp-ban-tag {
+  position: absolute;
+  inset: auto 0 0 0;
+  background: rgba(214, 69, 69, 0.9);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+}
+
+/* 5 Kartu Pick Vertikal */
+.dp-slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  flex: 1;
+}
+
+.dp-slot {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, #1d243b 0%, #0d111d 100%);
+  min-height: 195px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.dp-slot.is-clickable {
+  cursor: pointer;
+}
+
+.dp-slot.is-clickable:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 197, 66, 0.6);
+}
+
+.dp-slot.is-picking,
+.dp-slot.is-selected {
+  border: 2px solid #f5c542;
+  box-shadow: 0 0 16px rgba(245, 197, 66, 0.35);
+}
+
+.dp-slot.is-swap-target {
+  border: 2px dashed rgba(245, 197, 66, 0.75);
+}
+
+.dp-top-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f5c542;
+  color: #111625;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 99px;
+  letter-spacing: 0.4px;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.dp-top-badge.is-outline {
+  background: rgba(17, 22, 37, 0.88);
+  color: #f5c542;
+  border: 1px solid #f5c542;
+}
+
+.dp-swap-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(17, 22, 37, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+
+.dp-slot.is-selected .dp-swap-icon,
+.dp-slot.is-swap-target .dp-swap-icon {
+  background: #f5c542;
+  color: #111625;
+  border-color: #f5c542;
+}
+
+/* Container gambar generik (otomatis rapi walau gambar belum tersedia) */
+.dp-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: #7c87a6;
+  background: linear-gradient(135deg, #212942, #111626);
+  overflow: hidden;
+}
+
+.dp-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.dp-img.is-gray img {
+  filter: grayscale(100%) brightness(0.75);
+}
+
+.dp-slot .dp-img {
+  flex: 1;
+  min-height: 128px;
+}
+
+.dp-slot .dp-img.is-player img {
+  object-fit: contain;
+  object-position: bottom center;
+  padding-top: 8px;
+}
+
+.dp-slot-info {
+  padding: 7px 6px 8px;
+  background: linear-gradient(180deg, rgba(16, 21, 36, 0.92), #0d1220);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 2;
+}
+
+.dp-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #d6dbea;
+}
+
+.dp-role svg {
+  width: 11px;
+  height: 11px;
+}
+
+.dp-slot.is-picking .dp-role,
+.dp-slot.is-selected .dp-role {
+  color: #f5c542;
+}
+
+.dp-player {
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-hero-name {
+  font-size: 10px;
+  color: #9aa4bf;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-hero-name .gold {
+  color: #f5c542;
+  font-weight: 700;
+}
+
+/* Panel Tengah Matchup */
+.dp-center {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(245, 197, 66, 0.2), transparent 65%),
+    #141928;
+  border: 1px solid rgba(245, 197, 66, 0.4);
+  border-radius: 14px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.dp-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 6px;
+}
+
+.dp-logos .av {
+  width: 44px;
+  height: 44px;
+  font-size: 12px;
+}
+
+.dp-logos .av:has(img) {
+  background: transparent;
+  font-size: 0;
+}
+
+.dp-logos .av img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dp-score {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  color: #f5c542;
+  line-height: 1;
+}
+
+.dp-vs {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #f5c542;
+}
+
+.dp-meta {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dp-date {
+  margin: 0;
+  font-size: 11px;
+  color: #9aa4bf;
+}
+
+.dp-phase {
+  margin-top: 8px;
+  background: #f5c542;
+  color: #111625;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 5px 14px;
+  border-radius: 99px;
+  letter-spacing: 0.5px;
+}
+
+/* Grid Pilihan Hero Bergambar */
+.draft-bottom {
+  margin: 0;
+  padding: 16px;
+}
+
+.draft-bottom-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.draft-bottom-head .hero-cats {
+  margin: 0;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.hero-card {
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #101524;
+  color: #f4f6fb;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.hero-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #f5c542;
+}
+
+.hero-card:disabled {
+  cursor: not-allowed;
+}
+
+.hc-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.hero-card.is-banned .dp-img img,
+.hero-card.is-picked .dp-img img {
+  filter: grayscale(75%) brightness(0.35);
+}
+
+.hero-card.is-banned .hc-name,
+.hero-card.is-picked .hc-name {
+  color: #6b7490;
+}
+
+.hc-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #d6dbea;
+  background: rgba(10, 14, 24, 0.45);
+}
+
+.hc-name {
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Panel Atur & Tukar Hero Pemain */
+.assign-panel {
+  margin: 0;
+  padding: 18px;
+}
+
+.assign-panel h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+}
+
+.assign-panel > p {
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+
+.assign-row-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.assign-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assign-box.is-selected {
+  border-color: #f5c542;
+  background: rgba(245, 197, 66, 0.08);
+}
+
+.assign-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.assign-player .av {
+  width: 30px;
+  height: 30px;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.assign-player .av:has(img) {
+  background: transparent;
+  font-size: 0;
+}
+
+.assign-player .av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.assign-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dp-img.is-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  font-size: 10px;
+}
+
+.assign-control select {
+  flex: 1;
+  min-width: 0;
+}
+
+.assign-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 1180px) {
+  .draft-board {
+    grid-template-columns: 1fr;
+  }
+  .assign-row-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .dp-slots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .assign-row-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Tahap 3: Live Scoreboard Broadcast ---------- */
+.ls-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ls-head h2 {
+  margin: 0;
+}
+
+.ls-badge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  color: #f5c542;
+  background: rgba(245, 197, 66, 0.14);
+  border: 1px solid rgba(245, 197, 66, 0.4);
+}
+
+.ls-badge.is-done {
+  color: #8ee5a1;
+  background: rgba(68, 199, 103, 0.14);
+  border-color: rgba(68, 199, 103, 0.4);
+}
+
+.ls-board {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 0% 50%, rgba(79, 140, 255, 0.12), transparent 40%),
+    radial-gradient(circle at 100% 50%, rgba(245, 197, 66, 0.12), transparent 40%),
+    #141928;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ls-team {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ls-team.right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.ls-logo .av {
+  width: 60px;
+  height: 60px;
+  font-size: 14px;
+}
+
+.ls-logo .av:has(img) {
+  background: transparent;
+  font-size: 0;
+}
+
+.ls-logo .av img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ls-team-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ls-team-name {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.ls-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ls-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ls-team.right .ls-stat-row {
+  justify-content: flex-end;
+}
+
+.ls-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: #cfd6e8;
+}
+
+.ls-stat svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.9;
+}
+
+.ls-stat.is-kill svg {
+  color: #6ea8fe;
+}
+
+.ls-team.right .ls-stat.is-kill svg {
+  color: #f5c542;
+}
+
+.ls-stat.is-gold svg {
+  color: #f5c542;
+}
+
+.ls-stat-row.is-sub .ls-stat {
+  font-size: 13px;
+  color: #9aa4bf;
+}
+
+/* Bagian Tengah Scoreboard */
+.ls-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 240px;
+}
+
+.ls-series {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #f5c542;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: rgba(245, 197, 66, 0.12);
+  border: 1px solid rgba(245, 197, 66, 0.3);
+}
+
+.ls-clock {
+  font-size: 38px;
+  font-weight: 900;
+  color: #f5c542;
+  letter-spacing: 1px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.ls-ctrl {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d6dbea;
+  cursor: pointer;
+}
+
+.ls-ctrl:hover {
+  border-color: rgba(245, 197, 66, 0.5);
+}
+
+.ls-ctrl.is-active {
+  background: #f5c542;
+  border-color: #f5c542;
+  color: #111625;
+}
+
+.ls-done-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  background: rgba(68, 199, 103, 0.14);
+  color: #8ee5a1;
+  border: 1px solid rgba(68, 199, 103, 0.35);
+}
+
+@media (max-width: 820px) {
+  .ls-board {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .ls-team,
+  .ls-team.right,
+  .ls-stat-row,
+  .ls-team.right .ls-stat-row {
+    justify-content: center;
+    text-align: center;
+  }
+  .ls-team.right {
+    flex-direction: row-reverse;
+  }
+}
+
+/* ---------- Tahap 4: Live Commentary Timeline ---------- */
+.lc-card {
+  background: #141928;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.lc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lc-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #e6eaf5;
+}
+
+.lc-head .muted {
+  font-size: 12px;
+  color: #8f9ab8;
+}
+
+.lc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.lc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 3px solid #4c5775;
+  font-size: 13px;
+  color: #e2e7f4;
+}
+
+.lc-time {
+  min-width: 44px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #9aa4bf;
+}
+
+.lc-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  color: #9aa4bf;
+}
+
+.lc-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.lc-text {
+  line-height: 1.35;
+}
+
+/* Variasi warna per jenis momen */
+.lc-row.is-buff {
+  border-left-color: #8b7cf6;
+}
+.lc-row.is-buff .lc-icon {
+  color: #b4a7ff;
+  background: rgba(139, 124, 246, 0.14);
+}
+
+.lc-row.is-firstblood {
+  border-left-color: #f05a5a;
+  background: rgba(240, 90, 90, 0.08);
+}
+.lc-row.is-firstblood .lc-time,
+.lc-row.is-firstblood .lc-icon {
+  color: #ff7b7b;
+}
+.lc-row.is-firstblood .lc-icon {
+  background: rgba(240, 90, 90, 0.16);
+}
+
+.lc-row.is-turtle {
+  border-left-color: #38bdf8;
+}
+.lc-row.is-turtle .lc-time,
+.lc-row.is-turtle .lc-icon {
+  color: #5cd0ff;
+}
+.lc-row.is-turtle .lc-icon {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.lc-row.is-kill {
+  border-left-color: #6ea8fe;
+}
+.lc-row.is-kill .lc-icon {
+  color: #82b6ff;
+  background: rgba(110, 168, 254, 0.14);
+}
+
+.lc-row.is-item {
+  border-left-color: #f5c542;
+}
+.lc-row.is-item .lc-icon {
+  color: #f5c542;
+  background: rgba(245, 197, 66, 0.14);
+}
+
+.lc-row.is-turret {
+  border-left-color: #f59e0b;
+}
+.lc-row.is-turret .lc-icon {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.lc-row.is-lord {
+  border-left-color: #f5c542;
+  background: rgba(245, 197, 66, 0.08);
+}
+.lc-row.is-lord .lc-time,
+.lc-row.is-lord .lc-icon {
+  color: #f5c542;
+}
+.lc-row.is-lord .lc-icon {
+  background: rgba(245, 197, 66, 0.18);
+}
+
+.lc-row.is-wipeout {
+  border-left-color: #f97316;
+  background: rgba(249, 115, 22, 0.11);
+}
+.lc-row.is-wipeout .lc-time,
+.lc-row.is-wipeout .lc-icon {
+  color: #fb923c;
+}
+.lc-row.is-wipeout .lc-icon {
+  background: rgba(249, 115, 22, 0.2);
+}
+
+.lc-row.is-base {
+  border: 1px solid rgba(245, 197, 66, 0.55);
+  border-left: 3px solid #f5c542;
+  background: rgba(245, 197, 66, 0.12);
+  font-weight: 700;
+}
+.lc-row.is-base .lc-time,
+.lc-row.is-base .lc-icon {
+  color: #f5c542;
+}
+.lc-row.is-base .lc-icon {
+  background: rgba(245, 197, 66, 0.22);
+}
+
+.lc-row.is-end {
+  border-left-color: #44c767;
+  background: rgba(68, 199, 103, 0.08);
+  font-weight: 700;
+}
+.lc-row.is-end .lc-icon {
+  color: #7ee399;
+  background: rgba(68, 199, 103, 0.16);
+}
+
+/* ---------- Tahap 5: 5v5 Live Scoreboard & MVP ---------- */
+.sb5-card {
+  background: #141928;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.sb5-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.sb5-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #e6eaf5;
+}
+
+.sb5-head .muted {
+  font-size: 12px;
+  color: #8f9ab8;
+}
+
+.sb5-wrap {
+  overflow-x: auto;
+}
+
+.sb5-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 760px;
+}
+
+.sb5-table th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #8f9ab8;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.sb5-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #e2e7f4;
+  vertical-align: middle;
+}
+
+.sb5-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sb5-table td:nth-child(4),
+.sb5-table th.sb5-split {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sb5-table td:nth-child(5),
+.sb5-table th.sb5-right-start {
+  padding-left: 16px;
+}
+
+.sb5-player {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sb5-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.sb5-dot.is-home {
+  background: #6ea8fe;
+}
+
+.sb5-dot.is-away {
+  background: #f05a5a;
+}
+
+.sb5-hero {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.sb5-table .dp-img.is-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  font-size: 9px;
+}
+
+.sb5-num {
+  text-align: center !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sb5-gold {
+  text-align: right !important;
+  font-weight: 700;
+  color: #f5c542 !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sb5-mvp {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 6px;
+  border-radius: 99px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  background: #f5c542;
+  color: #111625;
+  vertical-align: middle;
+}
+
+.sb5-table td.is-mvp-cell {
+  background: rgba(245, 197, 66, 0.08);
+}
+
+/* Panel Detail Statistik & Tombol Bawah */
+.lsd-card {
+  background: #141928;
+  border: 1px solid rgba(245, 197, 66, 0.3);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.lsd-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lsd-head h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #f5c542;
+}
+
+.lsd-mvp-info {
+  font-size: 12px;
+  color: #cfd6e8;
+}
+
+.lsd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 18px;
+}
+
+.lsd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lsd-row span {
+  color: #8f9ab8;
+  font-size: 12px;
+}
+
+.ls-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Tahap 6: Minimap Taktis 2D & Grafik Gold ---------- */
+.ls-mid-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: stretch;
+}
+
+.ls-mid-grid .lc-card {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ls-mid-grid .lc-list {
+  flex: 1;
+  max-height: 220px;
+}
+
+.pm-card {
+  background: #141928;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pm-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #e6eaf5;
+}
+
+.pm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #cfd6e8;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(110, 168, 254, 0.12);
+  border: 1px solid rgba(110, 168, 254, 0.3);
+}
+
+.pm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6ea8fe;
+  display: inline-block;
+}
+
+.pm-body {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 16px;
+  align-items: center;
+  flex: 1;
+}
+
+/* Minimap */
+.mm-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mm-box svg {
+  width: 100%;
+  display: block;
+}
+
+@keyframes mmPulse {
+  0%, 100% { fill: rgba(245, 197, 66, 0.18); stroke-opacity: 0.9; }
+  50% { fill: rgba(245, 197, 66, 0.05); stroke-opacity: 0.35; }
+}
+
+.mm-pulse {
+  fill: rgba(245, 197, 66, 0.15);
+  stroke: #f5c542;
+  stroke-width: 1;
+  animation: mmPulse 1.6s ease-in-out infinite;
+}
+
+.mm-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #9aa4bf;
+  padding: 0 2px;
+}
+
+.mm-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mm-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mm-legend i.is-home { background: #6ea8fe; }
+.mm-legend i.is-away { background: #f05a5a; }
+.mm-legend i.is-obj  { background: #f5c542; }
+
+/* Grafik Keunggulan Gold */
+.gc-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 12px;
+  height: 100%;
+}
+
+.gc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.gc-head span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #9aa4bf;
+}
+
+.gc-head strong {
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.gc-head strong.is-home { color: #f5c542; }
+.gc-head strong.is-away { color: #f05a5a; }
+
+.gc-chart svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gc-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #7c87a6;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1080px) {
+  .ls-mid-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .pm-body {
+    grid-template-columns: 1fr;
+  }
+  .mm-wrap {
+    max-width: 220px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+/* ---------- Tahap 7: Finishing & Kerapian Layar ---------- */
+.ls-head {
+  margin-bottom: 10px;
+}
+
+.ls-board {
+  padding: 12px 20px;
+  margin-bottom: 12px;
+}
+
+.ls-clock {
+  font-size: 34px;
+}
+
+.ls-mid-grid {
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.pm-card,
+.ls-mid-grid .lc-card {
+  padding: 14px;
+  gap: 10px;
+}
+
+.ls-mid-grid .lc-head {
+  margin-bottom: 8px;
+}
+
+.pm-body {
+  grid-template-columns: 195px 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.gc-wrap {
+  padding: 10px 12px;
+  justify-content: space-between;
+}
+
+.gc-chart {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.gc-chart svg {
+  width: 100%;
+  max-height: 155px;
+  height: auto;
+}
+
+.ls-mid-grid .lc-list {
+  height: 228px;
+  max-height: 228px;
+  flex: 0 0 auto;
+}
+
+.sb5-card {
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.sb5-head {
+  margin-bottom: 8px;
+}
+
+.sb5-table th {
+  padding: 6px 10px;
+}
+
+.sb5-table td {
+  padding: 6px 10px;
+}
+
+@media (max-width: 1080px) {
+  .ls-mid-grid .lc-list {
+    height: auto;
+    max-height: 260px;
+  }
+}
+
+/* ---------- Perjelas Kotak Ban ---------- */
+.dp-ban-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 50px;
+}
+
+.dp-ban {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.dp-ban.is-filled {
+  border: 1.5px solid rgba(239, 68, 68, 0.75);
+}
+
+.dp-ban .dp-img.is-gray img {
+  filter: grayscale(35%) brightness(0.92);
+  object-position: center 15%;
+}
+
+.dp-ban-tag {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  left: auto;
+  bottom: auto;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  background: #ef4444;
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  z-index: 3;
+}
+
+.dp-ban-name {
+  width: 100%;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #cfd6e8;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Design Tokens: LOD Manager ---------- */
+:root {
+  --bg: #0e0f12;
+  --panel: #16171b;
+  --panel-alt: #1d1f25;
+  --line: #2a2d35;
+  --text: #f2f2f3;
+  --muted: #8e929c;
+  --win: #2ea043;
+  --ban: #d64545;
+  --accent: #f2f2f3;
+  --radius: 2px;
+}
+
+/* ---------- Menu Awal: Login Datar ---------- */
+#login.auth-arena,
+#login.auth-arena * {
+  box-sizing: border-box;
+}
+
+#login.auth-arena[hidden] {
+  display: none;
+}
+
+#login.auth-arena:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.auth-topbar {
+  height: 44px;
+  width: 100%;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.auth-main {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+#login .auth-card {
+  width: 100%;
+  max-width: 396px;
+  padding: 40px 34px 34px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Slot Logo: <img> atau kotak LOD fallback */
+.auth-logo {
+  height: 64px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.auth-logo img {
+  display: none;
+  max-height: 100%;
+  max-width: 180px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.auth-logo-fallback {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--text);
+}
+
+.auth-logo.has-img img {
+  display: block;
+}
+
+.auth-logo.has-img .auth-logo-fallback {
+  display: none;
+}
+
+/* Judul & Subtitle */
+#login .auth-title {
+  margin: 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+#login .auth-subtitle {
+  margin: 8px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.auth-divider {
+  width: 100%;
+  height: 1px;
+  margin: 24px 0;
+  background: var(--line);
+}
+
+/* Form Login & Register */
+#login .auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#login .auth-form.hidden {
+  display: none;
+}
+
+.auth-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.auth-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#login .auth-field input {
+  width: 100%;
+  margin: 0;
+  padding: 11px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#login .auth-field input::placeholder {
+  color: #5f6470;
+}
+
+#login .auth-field input:focus {
+  border-color: var(--text);
+}
+
+#login .auth-btn {
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 12px;
+  background: var(--text);
+  border: 1px solid var(--text);
+  border-radius: var(--radius);
+  color: var(--bg);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#login .auth-btn:hover {
+  background: #d8d9de;
+  border-color: #d8d9de;
+}
+
+#login .auth-btn:active {
+  background: #c6c8ce;
+  border-color: #c6c8ce;
+}
+
+#login .auth-msg {
+  margin: 0;
+  font-size: 12.5px;
+  color: #e05b5b;
+}
+
+#login .auth-msg:empty {
+  display: none;
+}
+
+#login .auth-switch {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+#login .auth-switch a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 3px;
+}
+
+#login .auth-switch a:hover {
+  color: #d0d2d7;
+}
+
+/* ---------- 3 Slot Save & Tombol Save Manual ---------- */
+/* Sidebar: Save Game & Status */
+.aside-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.save-status {
+  font-size: 11px;
+  color: #8f9ab8;
+  text-align: center;
+  padding: 2px 4px;
+  transition: color 0.25s;
+}
+
+.save-status.is-flash {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.btn-save-game {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f5c542;
+  background: rgba(245, 197, 66, 0.1);
+  border: 1px solid rgba(245, 197, 66, 0.42);
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.btn-save-game svg {
+  width: 15px;
+  height: 15px;
+}
+
+.btn-save-game:hover {
+  background: rgba(245, 197, 66, 0.2);
+  border-color: rgba(245, 197, 66, 0.78);
+}
+
+/* Notifikasi toast */
+.save-toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9999;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ecfdf5;
+  background: #14532d;
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.22s, transform 0.22s;
+}
+
+.save-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.save-toast.is-err {
+  color: #fef2f2;
+  background: #7f1d1d;
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+/* ---------- Menu Karier: 3 Slot Datar ---------- */
+#setup:has(.mode-hub)[hidden] {
+  display: none;
+}
+
+#setup:has(.mode-hub):not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#setup:has(.mode-hub) .wide {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mode-hub,
+.mode-hub * {
+  box-sizing: border-box;
+}
+
+.mode-hub {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.mode-main {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+/* Panel utama tunggal */
+.mode-panel {
+  width: 100%;
+  max-width: 820px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Header user */
+.mode-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mode-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mode-avatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mode-user-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  min-width: 0;
+}
+
+.mode-hub .mode-greeting {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.mode-role-text {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Subheader daftar slot */
+.mode-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--line);
+  background: #131418;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Daftar baris slot */
+.mode-slots {
+  display: flex;
+  flex-direction: column;
+}
+
+.mode-save-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px 20px 22px;
+  border-left: 2px solid transparent;
+  background: var(--panel);
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.mode-save-slot + .mode-save-slot {
+  border-top: 1px solid var(--line);
+}
+
+.mode-save-slot.is-filled {
+  background: #1b1d22;
+  border-left-color: var(--slot-accent, #d99a2b);
+}
+
+.mode-save-slot.is-filled:hover {
+  background: #202228;
+}
+
+.mode-save-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mode-slot-num {
+  width: 50px;
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kotak logo tim (slot terisi) */
+.mode-save-logo {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.mode-save-logo .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mode-save-logo .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+.mode-save-logo .av img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: 90%;
+  height: 90%;
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  transform: none;
+}
+
+/* Kotak '+' (slot kosong) */
+.mode-plus {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* Info teks datar */
+.mode-save-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mode-team-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.mode-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b4b8c2;
+}
+
+.mode-meta {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mode-meta.is-dim {
+  color: #6c707a;
+}
+
+/* Tombol aksi */
+.mode-slot-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mode-hub button {
+  margin: 0;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.mode-btn-primary {
+  padding: 10px 18px;
+  background: var(--text);
+  border: 1px solid var(--text);
+  color: var(--bg);
+}
+
+.mode-btn-primary:hover {
+  background: #d8d9de;
+  border-color: #d8d9de;
+}
+
+.mode-btn-outline {
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.mode-btn-outline:hover {
+  background: var(--panel-alt);
+  border-color: #4a4e59;
+}
+
+.mode-btn-del {
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.mode-btn-del:hover {
+  background: rgba(214, 69, 69, 0.1);
+  border-color: rgba(214, 69, 69, 0.65);
+  color: #e67676;
+}
+
+.mode-btn-logout {
+  padding: 9px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.mode-btn-logout:hover {
+  background: rgba(214, 69, 69, 0.1);
+  border-color: rgba(214, 69, 69, 0.65);
+  color: #e67676;
+}
+
+@media (max-width: 720px) {
+  .mode-top {
+    padding: 18px;
+  }
+  .mode-subhead {
+    padding: 10px 18px;
+  }
+  .mode-save-slot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px 18px 18px 16px;
+  }
+  .mode-save-main {
+    gap: 12px;
+  }
+  .mode-slot-num {
+    display: none;
+  }
+  .mode-slot-actions {
+    width: 100%;
+  }
+  .mode-slot-actions .mode-btn-primary,
+  .mode-slot-actions .mode-btn-outline {
+    flex: 1;
+  }
+}
+
+/* ---------- Tahap 3: Pilih Coach & Pilih Tim (Datar) ---------- */
+#setup:has(.pick-hub)[hidden] {
+  display: none;
+}
+
+#setup:has(.pick-hub):not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#setup:has(.pick-hub) .wide {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pick-hub,
+.pick-hub * {
+  box-sizing: border-box;
+}
+
+.pick-hub {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.pick-main {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+/* Panel utama tunggal */
+.pick-panel {
+  width: 100%;
+  max-width: 1080px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Header panel */
+.pick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pick-head-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pick-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  min-width: 0;
+}
+
+.pick-title {
+  margin: 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.pick-subtitle {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.pick-step {
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sub-bar (label daftar / tab garis bawah) */
+.pick-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  min-height: 42px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+}
+
+.pick-sublabel,
+.pick-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pick-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  align-self: stretch;
+}
+
+.pick-hub button.pick-tab {
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.pick-hub button.pick-tab:hover {
+  color: var(--text);
+}
+
+.pick-hub button.pick-tab.is-active {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+/* Tombol umum */
+.pick-hub button {
+  margin: 0;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.pick-btn-back,
+.pick-btn-action {
+  padding: 9px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.pick-btn-back:hover {
+  background: var(--panel-alt);
+  border-color: #4a4e59;
+}
+
+/* Matriks grid 1px hairline tanpa border ganda */
+.pick-grid {
+  display: grid;
+  margin-right: -1px;
+  margin-bottom: -1px;
+}
+
+.pick-grid.is-coaches {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pick-grid.is-teams {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pick-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
+.pick-cell {
+  position: relative;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.pick-cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--cell-accent, var(--line));
+}
+
+.pick-cell:hover {
+  background: #1b1d22;
+}
+
+.pick-cell:hover .pick-btn-action {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+/* Sel Coach (3x3 horizontal) */
+.pick-cell.is-coach {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 18px 18px 20px;
+}
+
+.pick-avatar {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.pick-avatar.is-logo {
+  width: 40px;
+  height: 40px;
+}
+
+.pick-avatar .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.pick-avatar .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+.pick-avatar .av img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0;
+}
+
+.pick-avatar.is-logo .av img {
+  width: 82%;
+  height: 82%;
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.pick-cell-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pick-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick-meta {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sel Tim (4x2 matriks) */
+.pick-cell.is-team {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 18px 18px 20px;
+}
+
+.pick-team-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pick-team-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pick-stat-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #6c707a;
+}
+
+.pick-stat-val {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pick-stat-dot {
+  color: #4a4e59;
+}
+
+.pick-cell.is-team .pick-btn-action {
+  width: 100%;
+  padding: 9px 12px;
+}
+
+/* Mode 1 tim (Tetap di tim asli) */
+.pick-cell.is-single-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 24px 24px 22px;
+}
+
+.pick-cell.is-single-row .pick-avatar.is-logo {
+  width: 56px;
+  height: 56px;
+}
+
+.pick-cell.is-single-row .pick-btn-action {
+  width: auto;
+  padding: 11px 22px;
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.pick-cell.is-single-row .pick-btn-action:hover {
+  background: #d8d9de;
+  border-color: #d8d9de;
+}
+
+@media (max-width: 960px) {
+  .pick-grid.is-coaches,
+  .pick-grid.is-teams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .pick-head {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+  .pick-step {
+    width: 100%;
+  }
+  .pick-subbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0 18px;
+  }
+  .pick-grid.is-coaches,
+  .pick-grid.is-teams {
+    grid-template-columns: 1fr;
+  }
+  .pick-cell.is-single-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pick-cell.is-single-row .pick-btn-action {
+    width: 100%;
+  }
+}
+
+/* ---------- Tahap 4: Home Dashboard (Datar & Proporsional) ---------- */
+/* Sembunyikan judul Home lama yang dobel di atas .home-board */
+#view:has(.home-board) > h1,
+#view:has(.home-board) > h2 {
+  display: none;
+}
+
+/* Biar area konten & Home memenuhi layar sampai bawah */
+#dash #view:has(.home-board) {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 28px 24px;
+}
+
+.home-board,
+.home-board * {
+  box-sizing: border-box;
+}
+
+.home-board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  min-height: 100%;
+  color: var(--text);
+}
+
+/* Header halaman */
+.home-board .home-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 2px;
+}
+
+.home-board .home-title {
+  margin: 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.home-board .home-head-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Panel datar seragam */
+.home-board .home-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+.home-board .home-subbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 11px 20px;
+  background: #131418;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reset total .home-hero dari CSS lama */
+.home-board .home-panel.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.home-board .home-panel.home-hero::before,
+.home-board .home-panel.home-hero::after {
+  display: none;
+  content: none;
+}
+
+.home-board .home-hero-body {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 30px 28px;
+}
+
+.home-board .home-matchup {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  min-width: 0;
+  flex: 1;
+}
+
+.home-board .home-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.home-board .home-side.is-away {
+  flex-direction: row-reverse;
+}
+
+.home-board .home-rank {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.home-board .home-logo {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  flex: 0 0 56px;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-board .home-logo .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  transform: none;
+}
+
+.home-board .home-logo .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+.home-board .home-logo .av img {
+  position: static;
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  transform: none;
+}
+
+.home-board .home-team-label {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-board .home-vs {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  flex-shrink: 0;
+  padding: 0 6px;
+}
+
+.home-board .home-btn-play {
+  margin: 0;
+  padding: 14px 26px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent-fg, #0e0f12);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.home-board .home-btn-play:hover {
+  filter: brightness(0.9);
+}
+
+.home-board .home-btn-play:disabled {
+  background: var(--panel-alt);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+  filter: none;
+}
+
+/* Grid 2 kolom: memanjang mengisi tinggi layar */
+.home-board .home-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 18px;
+  align-items: stretch;
+  min-height: 410px;
+}
+
+/* Tabel klasemen mini */
+.home-board .home-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+  flex: 1;
+}
+
+.home-board .home-table thead th {
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  vertical-align: middle;
+  background: var(--panel);
+}
+
+.home-board .home-table tbody td {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  vertical-align: middle;
+  line-height: 1.25;
+}
+
+.home-board .home-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.home-board .home-table th.is-num,
+.home-board .home-table td.is-num {
+  width: 74px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.home-board .home-table th.is-pos,
+.home-board .home-table td.is-pos {
+  width: 48px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.home-board .home-table tbody tr.is-me {
+  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+}
+
+.home-board .home-table tbody tr.is-me td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.home-board .home-table tbody tr.is-me td {
+  font-weight: 700;
+}
+
+/* Kunci kotak logo 32x32 agar semua nama tim lurus sejajar */
+.home-board .home-table-team {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.home-board .home-table-team > span {
+  display: block;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-board .home-mini-logo {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  flex: 0 0 32px;
+  padding: 4px;
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid #25272f;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-board .home-mini-logo .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  flex: 0 0 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  transform: none;
+}
+
+.home-board .home-mini-logo .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+.home-board .home-mini-logo .av img {
+  position: static;
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  transform: none;
+}
+
+/* Berita Tim & Strip Metrik */
+.home-board .home-news-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-board .home-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.home-board .home-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.home-board .home-metric + .home-metric {
+  border-left: 1px solid var(--line);
+}
+
+.home-board .home-metric-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-board .home-metric-val {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-board .home-news-banner {
+  flex: 1;
+  min-height: 196px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 28px;
+  padding: 16px 24px 0;
+  background: #121317;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.home-board .home-news-photo {
+  position: relative;
+  width: 126px;
+  height: 174px;
+  flex-shrink: 0;
+}
+
+.home-board .home-news-photo .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  transform: none;
+}
+
+.home-board .home-news-photo .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+.home-board .home-news-photo .av img {
+  position: static;
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0;
+  transform: none;
+}
+
+.home-board .home-news-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px 20px;
+  text-align: left;
+}
+
+.home-board .home-news-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-board .home-news-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.home-board .home-news-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* 5 Pertandingan Terakhir */
+.home-board .home-form-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.home-board .home-form-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 22px 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-board .home-form-cell + .home-form-cell {
+  border-left: 1px solid var(--line);
+}
+
+.home-board .home-form-md {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-board .home-form-opp {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.home-board .home-form-res {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #6c707a;
+}
+
+.home-board .home-form-cell.is-win .home-form-res {
+  color: var(--win);
+}
+
+.home-board .home-form-cell.is-loss .home-form-res {
+  color: var(--ban);
+}
+
+.home-board .home-form-cell.is-next .home-form-res {
+  color: var(--accent);
+}
+
+/* Responsif */
+@media (max-width: 1100px) {
+  .home-board .home-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .home-board .home-hero-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .home-board .home-matchup {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-board .home-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-board .home-form-cell + .home-form-cell {
+    border-left: 0;
+  }
+  .home-board .home-form-cell {
+    border-bottom: 1px solid var(--line);
+  }
+  .home-board .home-form-cell:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+  .home-board .home-team-label {
+    font-size: 20px;
+  }
+}
+
+/* ---------- Tahap 5: Skuad & Lineup + Bursa Transfer (Datar) ---------- */
+#view:has(.sq-board) > h1,
+#view:has(.sq-board) > h2,
+#view:has(.mk-board) > h1,
+#view:has(.mk-board) > h2 {
+  display: none;
+}
+
+#dash #view:has(.sq-board),
+#dash #view:has(.mk-board) {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 28px 28px;
+}
+
+.sq-board,
+.sq-board *,
+.mk-board,
+.mk-board * {
+  box-sizing: border-box;
+}
+
+.sq-board,
+.mk-board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  color: var(--text);
+}
+
+/* Header halaman */
+.sq-head,
+.mk-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 2px;
+}
+
+.sq-title,
+.mk-title {
+  margin: 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.sq-head-meta,
+.mk-head-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Panel & sub-bar seragam */
+.sq-panel,
+.mk-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+.sq-panel.is-accent,
+.mk-panel.is-accent {
+  border-left: 3px solid var(--accent);
+}
+
+.sq-panel.is-grow,
+.mk-panel.is-grow {
+  flex: 1;
+}
+
+.sq-subbar,
+.mk-subbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 20px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Strip 5 Pemain Inti */
+.sq-lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.sq-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.sq-slot + .sq-slot {
+  border-left: 1px solid var(--line);
+}
+
+.sq-role-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sq-portrait {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sq-slot-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Kunci seluruh .av foto pemain agar tidak tumpang tindih */
+.sq-portrait .av,
+.sq-row-av .av,
+.mk-row-av .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  transform: none;
+}
+
+.sq-portrait .av:has(img),
+.sq-row-av .av:has(img),
+.mk-row-av .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+.sq-portrait .av img,
+.sq-row-av .av img,
+.mk-row-av .av img {
+  position: static;
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0;
+  transform: none;
+}
+
+/* Dropdown datar persegi */
+.sq-select,
+.mk-select {
+  width: 100%;
+  height: 38px;
+  margin: 0;
+  padding: 0 32px 0 12px;
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e929c' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.15s;
+}
+
+.sq-select:hover,
+.mk-select:hover,
+.sq-select:focus,
+.mk-select:focus {
+  border-color: #4a4e59;
+}
+
+.sq-select option,
+.mk-select option {
+  background: #16171b;
+  color: #f2f2f3;
+}
+
+/* Filter Bar Bursa Transfer */
+.mk-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.mk-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mk-filters .mk-select {
+  width: auto;
+  min-width: 158px;
+}
+
+.mk-budget {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mk-budget-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mk-budget-val {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text);
+}
+
+/* Tabel Skuad & Bursa Transfer */
+.sq-table-wrap,
+.mk-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sq-table,
+.mk-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sq-table thead th,
+.mk-table thead th {
+  height: 44px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.sq-table tbody td,
+.mk-table tbody td {
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  vertical-align: middle;
+  line-height: 1.25;
+}
+
+.sq-table tbody tr:last-child td,
+.mk-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sq-table tbody tr:hover,
+.mk-table tbody tr:hover {
+  background: #1b1d22;
+}
+
+.sq-table .is-num,
+.mk-table .is-num {
+  text-align: center;
+  width: 88px;
+}
+
+.mk-table .is-price {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.mk-table .is-act {
+  text-align: right;
+  width: 110px;
+}
+
+.sq-player-cell,
+.mk-player-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 160px;
+}
+
+.sq-row-av,
+.mk-row-av {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  flex: 0 0 36px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.sq-player-name,
+.mk-player-name {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.sq-muted,
+.mk-team-code {
+  color: var(--muted);
+}
+
+.mk-team-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* Status tanpa pill badge */
+.sq-status {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sq-status.is-inti {
+  color: var(--accent);
+}
+
+/* Tombol Beli */
+.mk-btn-buy {
+  margin: 0;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.mk-table tbody tr:hover .mk-btn-buy:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg, #0e0f12);
+}
+
+.mk-btn-buy:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mk-empty {
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Responsif */
+@media (max-width: 1100px) {
+  .sq-lineup-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sq-slot + .sq-slot {
+    border-left: 0;
+  }
+  .sq-slot {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 720px) {
+  .sq-lineup-grid {
+    grid-template-columns: 1fr;
+  }
+  .sq-slot {
+    border-right: 0;
+  }
+  .sq-head,
+  .mk-head {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+.mk-closed-bar {
+  padding: 12px 18px;
+  background: rgba(214, 69, 69, 0.08);
+  border: 1px solid rgba(214, 69, 69, 0.35);
+  border-left: 3px solid var(--ban);
+  border-radius: var(--radius);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #e67676;
+}
+
+/* ---------- Tahap 6: Kalender & Jadwal + Klasemen Liga (Datar) ---------- */
+#view:has(.cal-board) > h1,
+#view:has(.cal-board) > h2,
+#view:has(.tb-board) > h1,
+#view:has(.tb-board) > h2 {
+  display: none;
+}
+
+#dash #view:has(.cal-board),
+#dash #view:has(.tb-board) {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 28px 28px;
+}
+
+.cal-board,
+.cal-board *,
+.tb-board,
+.tb-board * {
+  box-sizing: border-box;
+}
+
+.cal-board,
+.tb-board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  color: var(--text);
+}
+
+/* Header halaman */
+.cal-head,
+.tb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 2px;
+}
+
+.cal-title,
+.tb-title {
+  margin: 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.cal-head-meta,
+.tb-head-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Panel & sub-bar seragam */
+.cal-panel,
+.tb-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+.cal-panel.is-accent,
+.tb-panel.is-accent {
+  border-left: 3px solid var(--accent);
+}
+
+.cal-panel.is-grow,
+.tb-panel.is-grow {
+  flex: 1;
+}
+
+.cal-subbar,
+.tb-subbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 20px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+}
+
+/* Navigasi bulan & legenda kalender */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cal-month-label {
+  min-width: 148px;
+  text-align: center;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.cal-board .cal-nav-btn {
+  margin: 0;
+  padding: 7px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.cal-board .cal-nav-btn:hover:not(:disabled) {
+  background: var(--panel-alt);
+  border-color: #4a4e59;
+}
+
+.cal-board .cal-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cal-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.cal-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+}
+
+.cal-dot.is-l1 {
+  background: #2f7ae5;
+}
+
+.cal-dot.is-l2 {
+  background: var(--ban);
+}
+
+.cal-dot.is-now {
+  background: var(--accent);
+}
+
+/* Grid Kalender 7 kolom tajam */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-right: -1px;
+  margin-bottom: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-dow {
+  padding: 9px 12px;
+  background: #131418;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cal-cell {
+  min-height: 68px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.cal-cell.is-empty {
+  background: #121317;
+}
+
+.cal-cell.is-l1 {
+  box-shadow: inset 0 2px 0 #2f7ae5;
+}
+
+.cal-cell.is-l2 {
+  box-shadow: inset 0 2px 0 var(--ban);
+}
+
+.cal-cell.has-match {
+  background: #1a1c21;
+}
+
+.cal-cell.is-now {
+  background: rgba(217, 154, 43, 0.09);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.cal-day-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: #c8cbd3;
+}
+
+.cal-cell.is-now .cal-day-num {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.cal-match-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.cal-match-lbl.is-done {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.cal-match-lbl.is-now {
+  color: var(--accent);
+}
+
+/* Strip ringkasan Klasemen (3 kolom) */
+.tb-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tb-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 22px;
+}
+
+.tb-stat + .tb-stat {
+  border-left: 1px solid var(--line);
+}
+
+.tb-stat-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tb-stat-val {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tabel Jadwal & Klasemen */
+.cal-table-wrap,
+.tb-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cal-table,
+.tb-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-table thead th,
+.tb-table thead th {
+  height: 44px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cal-table tbody td,
+.tb-table tbody td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  vertical-align: middle;
+  line-height: 1.25;
+}
+
+.cal-table tbody tr:last-child td,
+.tb-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cal-table tbody tr:hover,
+.tb-table tbody tr:hover {
+  background: #1b1d22;
+}
+
+/* Kolom Jadwal */
+.cal-table .cal-col-date {
+  width: 160px;
+  white-space: nowrap;
+  color: #c8cbd3;
+}
+
+.cal-table .cal-col-leg {
+  width: 96px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cal-table .cal-col-score {
+  width: 136px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cal-vs-sep {
+  margin: 0 4px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.cal-score {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cal-score.is-next {
+  font-size: 11.5px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cal-score.is-wait {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #6c707a;
+}
+
+.cal-table tbody tr.is-me td:first-child {
+  box-shadow: inset 2px 0 0 var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cal-table tbody tr.is-next {
+  background: rgba(217, 154, 43, 0.08);
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+}
+
+.cal-table tbody tr.is-next td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+  font-weight: 700;
+}
+
+/* Kolom Klasemen */
+.tb-table .is-pos {
+  width: 56px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.tb-table .is-num {
+  width: 94px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tb-table .is-pts {
+  width: 86px;
+  text-align: right;
+}
+
+.tb-table tbody tr.is-me {
+  background: rgba(217, 154, 43, 0.08);
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+}
+
+.tb-table tbody tr.is-me td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tb-table tbody tr.is-me td {
+  font-weight: 700;
+}
+
+/* Kunci kotak logo tim 30x30 agar nama tim lurus sejajar */
+.tb-team-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 180px;
+}
+
+.tb-team-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-logo {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  max-width: 30px;
+  flex: 0 0 30px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid #25272f;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tb-logo .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+  transform: none;
+}
+
+.tb-logo .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+.tb-logo .av img {
+  position: static;
+  margin: 0;
+  padding: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  transform: none;
+}
+
+/* Responsif */
+@media (max-width: 760px) {
+  .cal-head,
+  .tb-head {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cal-subbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cal-cell {
+    min-height: 54px;
+    padding: 6px;
+  }
+  .cal-match-lbl {
+    font-size: 10px;
+  }
+  .tb-summary {
+    grid-template-columns: 1fr;
+  }
+  .tb-stat + .tb-stat {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---------- Kalender: Hasil WIN / LOSE ---------- */
+.cal-cell {
+  min-height: 76px;
+  gap: 4px;
+}
+
+.cal-match-res {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.cal-match-res.is-win,
+.cal-score.is-win {
+  color: var(--win);
+}
+
+.cal-match-res.is-loss,
+.cal-score.is-loss {
+  color: var(--ban);
+}
+
+.cal-table .cal-col-score {
+  width: 150px;
+}
+
+.cal-score.is-win,
+.cal-score.is-loss {
+  font-size: 12px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .cal-cell {
+    min-height: 64px;
+  }
+  .cal-match-res {
+    font-size: 9.5px;
+  }
+}
+
+/* ---------- Perbaikan Logo Klasemen (Utuh & Rata) ---------- */
+#dash #view .tb-table .tb-team-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 200px;
+}
+
+#dash #view .tb-table .tb-logo {
+  position: relative;
+  width: 36px;
+  height: 32px;
+  min-width: 36px;
+  max-width: 36px;
+  flex: 0 0 36px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+#dash #view .tb-table .tb-logo .av {
+  position: relative;
+  width: 36px;
+  height: 32px;
+  min-width: 0;
+  min-height: 0;
+  max-width: 36px;
+  max-height: 32px;
+  flex: 0 0 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  overflow: visible;
+  transform: none;
+}
+
+#dash #view .tb-table .tb-logo .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#dash #view .tb-table .tb-logo .av img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------- Perapian Top Bar (Global) ---------- */
+#dash #top {
+  min-height: 54px;
+  padding: 8px 28px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#dash #top .top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+#dash #top .top-logo {
+  position: relative;
+  width: 38px;
+  height: 36px;
+  flex: 0 0 38px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#dash #top .top-logo .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+#dash #top .top-logo .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#dash #top .top-logo .av img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: 82%;
+  height: 82%;
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  transform: none;
+}
+
+#dash #top .top-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+
+#dash #top .top-team {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#dash #top .top-meta {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#dash #top .top-budget {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#dash #top .top-budget-lbl {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#dash #top .top-budget-val {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+
+/* ---------- Tahap 7: Simulasi Match & Draft Pick (Datar) ---------- */
+#view:has(.dp-wrap) > h1,
+#view:has(.dp-wrap) > h2 {
+  display: none;
+}
+
+#dash #view:has(.dp-wrap) {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 28px 28px;
+}
+
+.dp-wrap,
+.dp-wrap * {
+  box-sizing: border-box;
+}
+
+.dp-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  color: var(--text);
+}
+
+/* Header halaman */
+.dp-page-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 2px;
+}
+
+.dp-page-title {
+  margin: 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.dp-page-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Preview sebelum Matchday & Status Selesai */
+.dp-preview-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.dp-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dp-preview-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 24px;
+  flex-wrap: wrap;
+}
+
+.dp-preview-matchup {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.dp-preview-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dp-preview-side.is-away {
+  flex-direction: row-reverse;
+}
+
+.dp-preview-team {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.dp-preview-body button {
+  margin: 0;
+  padding: 12px 24px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent-fg, #0e0f12);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s;
+}
+
+.dp-preview-body button:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+.dp-preview-body button:disabled {
+  background: var(--panel-alt);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+.dp-empty-msg {
+  padding: 36px 24px;
+  font-size: 14.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Board Utama 3 Kolom (Home | Skor Tengah | Away) */
+.dp-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.dp-team-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.dp-team-panel.is-home {
+  border-left: 3px solid var(--team-accent, var(--accent));
+}
+
+.dp-team-panel.is-away {
+  border-right: 3px solid var(--team-accent, #d64545);
+}
+
+.dp-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.dp-team-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dp-team-name {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-team-coach {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 5 Kotak Ban Datar di Header Panel Tim */
+.dp-bans {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dp-ban {
+  position: relative;
+  width: 32px;
+  height: 30px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: #565a66;
+}
+
+.dp-ban.is-active {
+  border: 2px dashed var(--accent);
+  color: var(--accent);
+}
+
+.dp-ban.is-filled {
+  border-color: rgba(214, 69, 69, 0.55);
+}
+
+.dp-ban.is-filled img,
+.dp-ban.is-filled > * {
+  position: static;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.78;
+}
+
+.dp-ban.is-filled::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ban);
+}
+
+/* 5 Slot Pemain / Hero */
+.dp-slots {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.dp-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-radius: 0;
+  min-width: 0;
+  overflow: hidden;
+  transition: background 0.15s;
+}
+
+.dp-slot + .dp-slot {
+  border-left: 1px solid var(--line);
+}
+
+.dp-slot.is-picking {
+  background: rgba(217, 154, 43, 0.08);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.dp-slot.is-clickable {
+  cursor: pointer;
+}
+
+.dp-slot.is-clickable:hover {
+  background: #1b1d22;
+}
+
+.dp-slot.is-selected {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+}
+
+.dp-slot.is-swap-target {
+  box-shadow: inset 0 0 0 1px dashed #6c707a;
+}
+
+.dp-slot-flag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 3px 4px;
+  background: var(--accent);
+  color: var(--accent-fg, #0e0f12);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.dp-slot-flag.is-outline {
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.dp-swap-mark {
+  position: absolute;
+  top: 22px;
+  right: 4px;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(14, 15, 18, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 1px;
+  padding: 0 4px;
+  line-height: 1.4;
+}
+
+.dp-slot-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #101115;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.dp-slot-media > * {
+  position: static;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  object-position: top center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  transform: none;
+}
+
+.dp-slot-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 6px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.dp-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dp-player {
+  max-width: 100%;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-hero-lbl {
+  max-width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #6c707a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-hero-lbl.is-picked {
+  color: var(--text);
+}
+
+.dp-hero-lbl.is-active {
+  color: var(--accent);
+}
+
+/* Panel Skor Tengah */
+.dp-center {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.dp-center-head {
+  padding: 10px 8px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dp-center-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.dp-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dp-logo-box {
+  position: relative;
+  width: 34px;
+  height: 32px;
+  flex: 0 0 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.dp-logo-box .av {
+  position: relative;
+  width: 34px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.dp-logo-box .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+.dp-logo-box .av img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  transform: none;
+}
+
+.dp-score {
+  margin: 2px 0 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 1px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dp-vs {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #6c707a;
+}
+
+.dp-date {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dp-phase-tag {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 6px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent-fg, #0e0f12);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.dp-phase-tag.is-done {
+  background: #131418;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+/* Panel Bawah: Hero Pool */
+.dp-pool-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.dp-pool-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px;
+  min-height: 46px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.dp-cat-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  overflow-x: auto;
+}
+
+.dp-cat-tabs button {
+  margin: 0;
+  padding: 13px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.dp-cat-tabs button:hover {
+  color: var(--text);
+}
+
+.dp-cat-tabs button.is-active {
+  color: var(--text);
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+
+.dp-hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dp-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+  padding: 16px 20px 20px;
+}
+
+.dp-hero-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.dp-hero-card:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #1a1c21;
+}
+
+.dp-hc-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #101115;
+  overflow: hidden;
+}
+
+.dp-hc-img img,
+.dp-hc-img > :first-child {
+  position: static;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  object-position: top center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.dp-hc-name {
+  padding: 6px 6px 7px;
+  background: #131418;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-hero-card.is-banned,
+.dp-hero-card.is-picked {
+  cursor: not-allowed;
+}
+
+.dp-hero-card.is-banned .dp-hc-img img {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.dp-hero-card.is-picked .dp-hc-img img {
+  opacity: 0.3;
+}
+
+.dp-hero-card.is-banned .dp-hc-name,
+.dp-hero-card.is-picked .dp-hc-name {
+  color: #6c707a;
+}
+
+.dp-hc-status {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 3px 4px;
+  background: rgba(14, 15, 18, 0.88);
+  border-top: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.dp-hero-card.is-banned .dp-hc-status {
+  color: #e67676;
+}
+
+.dp-hero-card.is-picked .dp-hc-status {
+  color: var(--accent);
+}
+
+/* Panel Bawah (Selesai Draft): Atur & Tukar Hero */
+.dp-assign-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.dp-assign-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.dp-assign-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 14px;
+  background: var(--panel);
+}
+
+.dp-assign-box + .dp-assign-box {
+  border-left: 1px solid var(--line);
+}
+
+.dp-assign-box.is-selected {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.dp-assign-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dp-assign-av {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.dp-assign-av .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.dp-assign-av .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+.dp-assign-av .av img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0;
+  transform: none;
+}
+
+.dp-assign-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.dp-assign-role {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dp-assign-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dp-assign-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dp-assign-thumb {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.dp-assign-thumb > * {
+  position: static;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.dp-select {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  margin: 0;
+  padding: 0 28px 0 10px;
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e929c' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.dp-select:hover,
+.dp-select:focus {
+  border-color: #4a4e59;
+}
+
+.dp-select option {
+  background: #16171b;
+  color: #f2f2f3;
+}
+
+.dp-assign-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #131418;
+}
+
+.dp-btn-reset {
+  margin: 0;
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.dp-btn-reset:hover {
+  background: var(--panel-alt);
+  border-color: #4a4e59;
+}
+
+.dp-btn-play {
+  margin: 0;
+  padding: 10px 24px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent-fg, #0e0f12);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.dp-btn-play:hover {
+  filter: brightness(0.9);
+}
+
+/* Responsif */
+@media (max-width: 1220px) {
+  .dp-board {
+    grid-template-columns: 1fr;
+  }
+  .dp-center {
+    order: -1;
+  }
+  .dp-center-body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .dp-phase-tag {
+    width: auto;
+    margin-top: 0;
+    padding: 8px 16px;
+  }
+  .dp-assign-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dp-assign-box + .dp-assign-box {
+    border-left: 0;
+  }
+  .dp-assign-box {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 720px) {
+  .dp-page-head {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dp-panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .dp-assign-grid {
+    grid-template-columns: 1fr;
+  }
+  .dp-assign-box {
+    border-right: 0;
+  }
+  .dp-hero-grid {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  }
+}
+
+/* ---------- Perbaikan Foto Hero & Slot Draft (Sembunyikan Inisial) ---------- */
+#dash #view .dp-hc-img,
+#dash #view .dp-slot-media,
+#dash #view .dp-ban.is-filled,
+#dash #view .dp-assign-thumb {
+  position: relative;
+  overflow: hidden;
+}
+
+#dash #view .dp-hc-img > :not(img):not(.dp-hc-status),
+#dash #view .dp-slot-media > :not(img),
+#dash #view .dp-ban.is-filled > :not(img),
+#dash #view .dp-assign-thumb > :not(img) {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  overflow: hidden;
+  transform: none;
+}
+
+#dash #view .dp-hc-img > :not(img):not(.dp-hc-status):has(img:not([style*="none"])),
+#dash #view .dp-slot-media > :not(img):has(img:not([style*="none"])),
+#dash #view .dp-ban.is-filled > :not(img):has(img:not([style*="none"])),
+#dash #view .dp-assign-thumb > :not(img):has(img:not([style*="none"])) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#dash #view .dp-hc-img > :not(img):not(.dp-hc-status):has(img:not([style*="none"])) > :not(img),
+#dash #view .dp-slot-media > :not(img):has(img:not([style*="none"])) > :not(img),
+#dash #view .dp-ban.is-filled > :not(img):has(img:not([style*="none"])) > :not(img),
+#dash #view .dp-assign-thumb > :not(img):has(img:not([style*="none"])) > :not(img) {
+  display: none;
+}
+
+#dash #view .dp-hc-img img,
+#dash #view .dp-slot-media img,
+#dash #view .dp-ban.is-filled img,
+#dash #view .dp-assign-thumb img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: none;
+}
+
+#dash #view .dp-hc-img .dp-hc-status,
+#dash #view .dp-ban.is-filled::after {
+  z-index: 2;
+}
+
+/* ---------- Tambahan Nama Hero di Slot Ban ---------- */
+#dash #view .dp-bans {
+  align-items: flex-start;
+  gap: 6px;
+}
+
+#dash #view .dp-ban-wrap {
+  width: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+#dash #view .dp-ban {
+  width: 42px;
+  height: 32px;
+}
+
+#dash #view .dp-ban-name {
+  display: block;
+  width: 100%;
+  min-height: 11px;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #c8cbd3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#dash #view .dp-ban-name.is-empty {
+  visibility: hidden;
+}
+
+/* ---------- Perapian Sidebar Kiri (Datar & Seragam) ---------- */
+#dash aside {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#dash aside .brand {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  margin: 0;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+#dash #nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0;
+  margin: 0;
+}
+
+#dash #nav button {
+  width: 100%;
+  margin: 0;
+  padding: 12px 20px;
+  background: transparent;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+#dash #nav button:hover {
+  background: #1d1f25;
+  color: var(--text);
+}
+
+#dash #nav button.on {
+  background: #1d1f25;
+  border-left-color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+#dash aside .aside-foot {
+  margin-top: auto;
+  padding: 14px 16px 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#dash aside .save-status {
+  margin: 0 0 2px;
+  padding: 0 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#dash aside .btn-save-game {
+  width: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  color: var(--text);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+#dash aside .btn-save-game svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  stroke: currentColor;
+}
+
+#dash aside .btn-save-game:hover:not(:disabled) {
+  background: var(--panel-alt);
+  border-color: #4a4e59;
+  color: var(--text);
+}
+
+#dash aside .aside-foot button[data-act="menu"] {
+  width: 100%;
+  margin: 0;
+  padding: 9px 14px;
+  background: #131418;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  color: var(--muted);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+#dash aside .aside-foot button[data-act="menu"]:hover {
+  background: var(--panel-alt);
+  border-color: #4a4e59;
+  color: var(--text);
+}
+
+/* Responsif bila sidebar bertumpuk di layar kecil */
+@media (max-width: 760px) {
+  #dash aside .brand {
+    padding: 0 16px;
+  }
+  #dash #nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  #dash #nav button {
+    width: auto;
+    padding: 8px 12px;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+  }
+  #dash #nav button.on {
+    border-left-color: transparent;
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* ---------- Tahap 8A: Live Match (Scoreboard, Commentary, 5v5) ---------- */
+#dash #view:has(.ls-board) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 28px 28px;
+}
+
+/* Header & badge status */
+#dash #view .ls-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 2px;
+}
+
+#dash #view .ls-head h2 {
+  margin: 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+#dash #view .ls-badge {
+  padding: 5px 10px;
+  background: #131418;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+#dash #view .ls-badge.is-done {
+  background: rgba(53, 168, 102, 0.08);
+  border-color: var(--win);
+  color: var(--win);
+}
+
+/* Panel Scoreboard Atas */
+#dash #view .ls-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 216px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-right: 3px solid var(--ban);
+  border-radius: var(--radius);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#dash #view .ls-team {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  min-width: 0;
+}
+
+#dash #view .ls-team.left {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+#dash #view .ls-team.right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+#dash #view .ls-team-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+#dash #view .ls-team-name {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* Kunci ukuran logo kedua tim */
+#dash #view .ls-logo {
+  position: relative;
+  width: 48px;
+  height: 44px;
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+#dash #view .ls-logo .av {
+  position: relative;
+  width: 48px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  transform: none;
+}
+
+#dash #view .ls-logo .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#dash #view .ls-logo .av img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+/* Bagian Tengah Scoreboard (Jam, Seri, Kontrol) */
+#dash #view .ls-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 16px;
+  background: #131418;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+
+#dash #view .ls-series {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#dash #view .ls-clock {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 1px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+#dash #view .ls-center button {
+  border-radius: var(--radius);
+  box-shadow: none;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* Panel Live Commentary (log datar berbatas hairline) */
+#dash #view .lc-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#dash #view .lc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  margin: 0;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+}
+
+#dash #view .lc-head h3 {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#dash #view .lc-head .muted {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#dash #view .lc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+
+#dash #view .lc-list .lc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 16px;
+  background: transparent;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+  border-left-width: 3px;
+  border-left-style: solid;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+#dash #view .lc-list .lc-row:last-child {
+  border-bottom: 0;
+}
+
+#dash #view .lc-list .lc-icon {
+  display: none;
+}
+
+#dash #view .lc-list .lc-time {
+  flex: 0 0 44px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+#dash #view .lc-list .lc-text {
+  min-width: 0;
+  color: var(--text);
+}
+
+/* Panel 5v5 Live Scoreboard */
+#dash #view .sb5-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#dash #view .sb5-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  margin: 0;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+}
+
+#dash #view .sb5-head h3 {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#dash #view .sb5-head .muted {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#dash #view .sb5-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0;
+}
+
+#dash #view .sb5-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+#dash #view .sb5-table thead th {
+  height: 38px;
+  padding: 0 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+#dash #view .sb5-table tbody td {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  vertical-align: middle;
+  line-height: 1.25;
+}
+
+#dash #view .sb5-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+#dash #view .sb5-table thead th:nth-child(4),
+#dash #view .sb5-table tbody td:nth-child(4) {
+  border-right: 1px solid var(--line);
+}
+
+#dash #view .sb5-table .sb5-player {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#dash #view .sb5-table .sb5-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 1px;
+  vertical-align: middle;
+}
+
+#dash #view .sb5-table .sb5-dot.is-home {
+  background: #2f7ae5;
+}
+
+#dash #view .sb5-table .sb5-dot.is-away {
+  background: var(--ban);
+}
+
+#dash #view .sb5-table .sb5-hero {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+#dash #view .sb5-table .sb5-hero > :not(img):first-child {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+#dash #view .sb5-table .sb5-hero > :not(img):first-child:has(img:not([style*="none"])) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#dash #view .sb5-table .sb5-hero > :not(img):first-child img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 0;
+  border-radius: 0;
+}
+
+#dash #view .sb5-table .sb5-hero > img:first-child {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+#dash #view .sb5-table .sb5-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: #c8cbd3;
+  white-space: nowrap;
+}
+
+#dash #view .sb5-table .sb5-gold {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+  white-space: nowrap;
+}
+
+#dash #view .sb5-table .sb5-mvp {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 2px 6px;
+  background: var(--accent);
+  border-radius: var(--radius);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--accent-fg, #0e0f12);
+  vertical-align: middle;
+}
+
+#dash #view .sb5-table .is-mvp-cell {
+  background: rgba(217, 154, 43, 0.06);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+@media (max-width: 980px) {
+  #dash #view .ls-board {
+    grid-template-columns: 1fr;
+  }
+  #dash #view .ls-center {
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  #dash #view .ls-team.right {
+    justify-content: flex-start;
+    flex-direction: row-reverse;
+    text-align: left;
+  }
+}
+
+/* ---------- Tahap 8B: Live Match (Stats, Controls, Peta, Detail & Footer) ---------- */
+
+/* Statistik header tim (Kill, Gold, Turret, Turtle, Lord) */
+#dash #view .ls-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+#dash #view .ls-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+#dash #view .ls-team.left .ls-stat-row {
+  justify-content: flex-start;
+}
+
+#dash #view .ls-team.right .ls-stat-row {
+  justify-content: flex-end;
+}
+
+#dash #view .ls-stat-row.is-sub {
+  font-size: 11px;
+  color: var(--muted);
+  gap: 12px;
+}
+
+#dash #view .ls-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+#dash #view .ls-stat svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+}
+
+#dash #view .ls-stat-row.is-sub .ls-stat svg {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+}
+
+#dash #view .ls-stat strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+#dash #view .ls-stat.is-gold,
+#dash #view .ls-stat.is-gold strong {
+  color: var(--accent);
+}
+
+/* Status GAME SELESAI & Kontrol kecepatan simulasi */
+#dash #view .ls-done-tag {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 4px 10px;
+  background: rgba(53, 168, 102, 0.08);
+  border: 1px solid var(--win);
+  border-radius: var(--radius);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--win);
+  white-space: nowrap;
+}
+
+#dash #view .ls-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+#dash #view .ls-ctrl {
+  margin: 0;
+  padding: 5px 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+#dash #view .ls-ctrl:hover {
+  background: var(--panel-alt);
+  border-color: #4a4e59;
+  color: var(--text);
+}
+
+#dash #view .ls-ctrl.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg, #0e0f12);
+  font-weight: 700;
+}
+
+/* Grid tengah: Peta & Momentum | Live Commentary */
+#dash #view .ls-mid-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 14px;
+  align-items: stretch;
+  margin: 0;
+}
+
+#dash #view .ls-mid-grid .lc-card {
+  height: 100%;
+  min-width: 0;
+}
+
+#dash #view .ls-mid-grid .lc-list {
+  flex: 1 1 auto;
+  min-height: 200px;
+  max-height: 248px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #363a45 transparent;
+}
+
+/* Panel Peta & Momentum */
+#dash #view .pm-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  overflow: hidden;
+  min-width: 0;
+}
+
+#dash #view .pm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 18px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+}
+
+#dash #view .pm-head h3 {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#dash #view .pm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+#dash #view .pm-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: none;
+  animation: none;
+}
+
+#dash #view .pm-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  align-items: stretch;
+  min-width: 0;
+}
+
+#dash #view .pm-body > *:first-child {
+  padding: 14px 16px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+#dash #view .pm-body > *:last-child {
+  padding: 14px 18px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+#dash #view .pm-body svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Perapian perataan kolom tabel 5v5 Scoreboard */
+#dash #view .sb5-table thead th {
+  text-align: left;
+}
+
+#dash #view .sb5-table thead th.sb5-num,
+#dash #view .sb5-table tbody td.sb5-num {
+  text-align: center;
+}
+
+#dash #view .sb5-table thead th.sb5-gold,
+#dash #view .sb5-table tbody td.sb5-gold {
+  text-align: right;
+}
+
+#dash #view .sb5-table .sb5-split {
+  border-right: 1px solid var(--line);
+  padding-right: 20px;
+}
+
+#dash #view .sb5-table .sb5-right-start {
+  padding-left: 20px;
+}
+
+/* Panel Detail Statistik Pertandingan (strip 6 kolom datar) */
+#dash #view #after {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+#dash #view .lsd-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#dash #view .lsd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 18px;
+  background: #131418;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+#dash #view .lsd-head h4 {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#dash #view .lsd-mvp-info {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#dash #view .lsd-mvp-info strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+#dash #view .lsd-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+
+#dash #view .lsd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 12px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
+#dash #view .lsd-row:last-child {
+  border-right: 0;
+}
+
+#dash #view .lsd-row strong {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+#dash #view .lsd-row span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+/* Footer aksi: Tutup Statistik & Draft Game Berikutnya */
+#dash #view .ls-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 2px 0 0;
+  flex-wrap: wrap;
+}
+
+#dash #view .ls-actions button.ghost {
+  margin: 0;
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: none;
+  color: var(--text);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#dash #view .ls-actions button.ghost:hover {
+  background: var(--panel-alt);
+  border-color: #4a4e59;
+}
+
+#dash #view .ls-actions button.hero-btn {
+  margin: 0;
+  padding: 10px 22px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: none;
+  color: var(--accent-fg, #0e0f12);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+#dash #view .ls-actions button.hero-btn:hover {
+  filter: brightness(0.9);
+}
+
+/* Responsif */
+@media (max-width: 1180px) {
+  #dash #view .ls-mid-grid {
+    grid-template-columns: 1fr;
+  }
+  #dash #view .lsd-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #dash #view .lsd-row {
+    border-bottom: 1px solid var(--line);
+  }
+  #dash #view .lsd-row:nth-child(3n) {
+    border-right: 0;
+  }
+  #dash #view .lsd-row:nth-last-child(-n+3) {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  #dash #view .pm-body {
+    grid-template-columns: 1fr;
+  }
+  #dash #view .pm-body > *:first-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #dash #view .lsd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #dash #view .lsd-row:nth-child(3n) {
+    border-right: 1px solid var(--line);
+  }
+  #dash #view .lsd-row:nth-child(2n) {
+    border-right: 0;
+  }
+  #dash #view .lsd-row:nth-last-child(-n+3) {
+    border-bottom: 1px solid var(--line);
+  }
+  #dash #view .lsd-row:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+  #dash #view .ls-actions {
+    justify-content: stretch;
+  }
+  #dash #view .ls-actions button {
+    flex: 1;
+  }
+}
+
+/* ---------- Poles Akhir: Sidebar, Kontrol Live, Commentary & Scoreboard ---------- */
+
+/* 1. Teks slot simpan di sidebar tidak terpotong */
+#dash aside .save-status {
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  white-space: normal;
+  line-height: 1.3;
+  text-overflow: clip;
+}
+
+/* 2. Lebarkan kolom tengah scoreboard agar Pause/1x/2x/Skip muat 1 baris */
+#dash #view .ls-board {
+  grid-template-columns: minmax(0, 1fr) 268px minmax(0, 1fr);
+}
+
+#dash #view .ls-controls {
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+
+/* 3. Samakan tinggi Live Commentary dengan Peta & Momentum */
+#dash #view .ls-mid-grid {
+  align-items: stretch;
+}
+
+#dash #view .ls-mid-grid .lc-card,
+#dash #view .ls-mid-grid .pm-card {
+  align-self: stretch;
+  height: 100%;
+  min-height: 100%;
+  max-height: none;
+}
+
+#dash #view .ls-mid-grid .lc-list {
+  flex: 1 1 0;
+  min-height: 220px;
+  max-height: none;
+  height: auto;
+}
+
+/* 4. Seragamkan warna header GOLD di 5v5 Scoreboard */
+#dash #view .sb5-table thead th.sb5-gold {
+  color: var(--muted);
+}
+
+#dash #view .sb5-table tbody td.sb5-gold {
+  color: var(--text);
+}
+
+@media (max-width: 980px) {
+  #dash #view .ls-board {
+    grid-template-columns: 1fr;
+  }
+  #dash #view .ls-controls {
+    flex-wrap: wrap;
+  }
+  #dash #view .ls-mid-grid .lc-list {
+    max-height: 260px;
+  }
+}
+
+/* ---------- Poles Legenda & Minimap ---------- */
+#dash #view .pm-body {
+  grid-template-columns: 212px minmax(0, 1fr);
+}
+
+#dash #view .pm-body .mm-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#dash #view .pm-body .mm-box {
+  width: 100%;
+  max-width: 168px;
+  aspect-ratio: 1 / 1;
+}
+
+#dash #view .pm-body .mm-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#dash #view .pm-body .mm-legend {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+#dash #view .pm-body .mm-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+#dash #view .pm-body .mm-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  margin: 0;
+  padding: 0;
+  border-radius: 1px;
+}
+
+#dash #view .pm-body .mm-legend i.is-home {
+  background: #6ea8fe;
+}
+
+#dash #view .pm-body .mm-legend i.is-away {
+  background: #f05a5a;
+}
+
+#dash #view .pm-body .mm-legend i.is-obj {
+  background: #f5c542;
+}
+
+@media (max-width: 720px) {
+  #dash #view .pm-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Penyesuaian Proporsi Minimap & Grafik Gold ---------- */
+#dash #view .ls-mid-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+#dash #view .pm-body {
+  grid-template-columns: 268px minmax(0, 1fr);
+}
+
+#dash #view .pm-body > *:first-child {
+  padding: 12px 18px;
+}
+
+#dash #view .pm-body .mm-box {
+  max-width: 216px;
+}
+
+#dash #view .pm-body .gc-wrap {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1180px) {
+  #dash #view .ls-mid-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  #dash #view .pm-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Tag Hasil WIN / LOSE di Kiri & Kanan Waktu ---------- */
+#dash #view .ls-result {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#dash #view .ls-team.left .ls-result {
+  margin-left: auto;
+}
+
+#dash #view .ls-team.right .ls-result {
+  margin-right: auto;
+}
+
+#dash #view .ls-result.is-win {
+  background: rgba(53, 168, 102, 0.1);
+  border-color: var(--win);
+  color: var(--win);
+}
+
+#dash #view .ls-result.is-lose {
+  background: rgba(214, 69, 69, 0.1);
+  border-color: var(--ban);
+  color: var(--ban);
+}
+
+@media (max-width: 980px) {
+  #dash #view .ls-team.right .ls-result {
+    margin-right: 0;
+    margin-left: auto;
+  }
+}
+
+/* ---------- Poles Panel Atur & Tukar Hero (Dropdown, Foto, Nama & Role) ---------- */
+#dash #view .dp-assign-panel .dp-assign-box {
+  gap: 14px;
+  padding: 18px 16px;
+}
+
+#dash #view .dp-assign-panel .dp-assign-player {
+  gap: 14px;
+  align-items: center;
+}
+
+/* Perbesar foto pemain */
+#dash #view .dp-assign-panel .dp-assign-av {
+  position: relative;
+  width: 62px;
+  height: 68px;
+  flex: 0 0 62px;
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+#dash #view .dp-assign-panel .dp-assign-av .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  transform: none;
+}
+
+#dash #view .dp-assign-panel .dp-assign-av .av:has(img) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#dash #view .dp-assign-panel .dp-assign-av .av img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+/* Perbesar role & nama pemain */
+#dash #view .dp-assign-panel .dp-assign-meta {
+  gap: 4px;
+}
+
+#dash #view .dp-assign-panel .dp-assign-role {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.9px;
+  color: #a1a6b2;
+}
+
+#dash #view .dp-assign-panel .dp-assign-name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+/* Seragamkan thumbnail hero & perbaiki dropdown agar tidak terpotong */
+#dash #view .dp-assign-panel .dp-assign-control {
+  gap: 10px;
+  align-items: center;
+}
+
+#dash #view .dp-assign-panel .dp-assign-thumb {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+}
+
+#dash #view .dp-assign-panel select.dp-select {
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 32px 9px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-sizing: border-box;
+  background-position: right 10px center;
+}
+
+/* ---------- Ukuran Proporsional Foto & Nama Pemain (Muat 5 Baris di Daftar Skuad & Bursa Transfer) ---------- */
+#dash #view table:not(.sb5-table) tbody tr:has(> td:first-child .av) > td {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  vertical-align: middle;
+}
+
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) > div:not(.av) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Nama pemain (berlaku untuk Daftar Skuad & Bursa Transfer) */
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) .mk-player-name,
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) > :is(strong, b, span, a):not(.av),
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) > div:not(.av) > :is(strong, b, span, a):not(.av),
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) > div:not(.av) > div:not(.av) > :is(strong, b, a) {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+/* Kotak pembungkus luar (.mk-row-av & pembungkus serupa di Daftar Skuad) */
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) :is(.mk-row-av, div:has(> .av:only-child)) {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  box-sizing: border-box !important;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  flex: 0 0 58px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+/* Bila .av berdiri langsung tanpa pembungkus luar */
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) .av {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  box-sizing: border-box !important;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  flex: 0 0 58px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden !important;
+  font-size: 20px !important;
+  font-weight: 700;
+  line-height: 1 !important;
+  text-align: center !important;
+  text-indent: 0 !important;
+  color: var(--muted);
+  vertical-align: middle;
+  transform: none !important;
+  translate: none !important;
+}
+
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) > .av {
+  margin-right: 14px !important;
+}
+
+/* Bila .av berada di dalam pembungkus luar: isi penuh tanpa double border */
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) :is(.mk-row-av, div:has(> .av:only-child)) > .av {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) .av:has(img:not([style*="none"])) {
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+/* Foto memenuhi penuh kotak 58x58 dari tengah-atas */
+#dash #view table:not(.sb5-table) tbody tr > td:first-child:has(.av) .av img {
+  position: absolute !important;
+  inset: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  transform: none !important;
+  translate: none !important;
+}
+
+/* ---------- Poles Akhir Layar Setup Awal (#setup) ---------- */
+
+/* 1. Perbaiki kotak avatar inisial (.mode-avatar) & logo slot di layar Save Karier */
+#setup .mode-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+#setup .mode-avatar {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  flex: 0 0 46px;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #131418;
+  border: 1px solid var(--line, #2a2d35);
+  border-radius: var(--radius, 2px);
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--text, #f2f2f3);
+  overflow: hidden;
+}
+
+#setup .mode-save-logo {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#setup .mode-save-logo .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted, #8e929c);
+  transform: none;
+}
+
+#setup .mode-save-logo .av:has(img:not([style*="none"])) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#setup .mode-save-logo .av img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+/* 2. Tombol "← KEMBALI" di atas judul agar judul rata kiri sejajar panel */
+#setup .pick-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#setup .pick-head-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#setup .pick-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#setup .pick-btn-back {
+  margin: 0;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--line, #2a2d35);
+  border-radius: var(--radius, 2px);
+  box-shadow: none;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted, #8e929c);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+#setup .pick-btn-back:hover {
+  background: #1d1f25;
+  border-color: #4a4e59;
+  color: var(--text, #f2f2f3);
+}
+
+#setup .pick-step {
+  padding-top: 2px;
+}
+
+/* 3. Perbesar foto coach & kunci tampilan tombol PILIH saat hover */
+#setup .pick-cell.is-coach {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+#setup .pick-cell.is-coach .pick-avatar {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  flex: 0 0 56px;
+  margin: 0;
+  padding: 0;
+  background: var(--bg, #0e0f12);
+  border: 1px solid var(--line, #2a2d35);
+  border-radius: var(--radius, 2px);
+  overflow: hidden;
+}
+
+#setup .pick-cell.is-coach .pick-avatar .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted, #8e929c);
+  transform: none;
+}
+
+#setup .pick-cell.is-coach .pick-avatar .av:has(img:not([style*="none"])) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#setup .pick-cell.is-coach .pick-avatar .av img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+#setup .pick-cell.is-coach .pick-cell-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#setup .pick-cell.is-coach .pick-btn-action {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 58px;
+  height: auto;
+  margin: 0;
+  padding: 7px 12px;
+  background: transparent;
+  border: 1px solid var(--line, #2a2d35);
+  border-radius: var(--radius, 2px);
+  box-shadow: none;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--text, #f2f2f3);
+  cursor: pointer;
+  transform: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+#setup .pick-cell.is-coach:hover .pick-btn-action {
+  background: #1d1f25;
+  border-color: var(--cell-accent, #4a4e59);
+  color: var(--text, #f2f2f3);
+  box-shadow: none;
+  transform: none;
+}
+
+#setup .pick-cell.is-coach .pick-btn-action:hover {
+  background: #272a32;
+  border-color: var(--cell-accent, #f2f2f3);
+  color: #ffffff;
+}
+
+/* 4. Samakan tinggi grid Pilih Tim agar panel tidak loncat saat ganti tab */
+#setup .pick-grid.is-teams,
+#setup .pick-grid.is-single {
+  min-height: 292px;
+  align-content: start;
+}
+
+#setup .pick-grid.is-single {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#setup .pick-cell.is-team.is-single-row {
+  align-self: start;
+}
+
+#setup .pick-cell.is-team .pick-avatar.is-logo {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+
+#setup .pick-cell.is-team.is-single-row .pick-avatar.is-logo {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+}
+
+#setup .pick-cell.is-team .pick-avatar.is-logo .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted, #8e929c);
+  transform: none;
+}
+
+#setup .pick-cell.is-team .pick-avatar.is-logo .av:has(img:not([style*="none"])) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#setup .pick-cell.is-team .pick-avatar.is-logo .av img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+/* ---------- Tahap A: Modal Konfirmasi, Negosiasi & Status Bursa Transfer ---------- */
+#dash #view .mk-status-tag,
+#lod-modal-root .mk-status-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid var(--line, #2a2d35);
+  border-radius: var(--radius, 2px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mk-status-tag.is-list {
+  color: #35a866;
+  background: rgba(53, 168, 102, 0.1);
+  border-color: rgba(53, 168, 102, 0.5);
+}
+
+.mk-status-tag.is-free {
+  color: #6ea8fe;
+  background: rgba(110, 168, 254, 0.1);
+  border-color: rgba(110, 168, 254, 0.5);
+}
+
+.mk-status-tag.is-avail {
+  color: #c8cbd3;
+  background: #1d1f25;
+  border-color: #3a3e49;
+}
+
+.mk-status-tag.is-locked {
+  color: #d64545;
+  background: rgba(214, 69, 69, 0.08);
+  border-color: rgba(214, 69, 69, 0.5);
+}
+
+#dash #view .mk-btn-buy.is-active-neg {
+  border-color: var(--accent, #d99a2b);
+  color: var(--accent, #d99a2b);
+  background: rgba(217, 154, 43, 0.08);
+}
+
+#dash #view .mk-btn-buy.is-blocked {
+  color: #d64545;
+  border-color: rgba(214, 69, 69, 0.45);
+}
+
+/* Modal overlay & dialog */
+#lod-modal-root .lm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 9, 12, 0.78);
+}
+
+#lod-modal-root .lm-dialog {
+  width: 100%;
+  max-width: 470px;
+  background: #16171b;
+  border: 1px solid #2a2d35;
+  border-left: 3px solid var(--accent, #d99a2b);
+  border-radius: 2px;
+  overflow: hidden;
+  color: #f2f2f3;
+  font-family: "Barlow", sans-serif;
+}
+
+#lod-modal-root .lm-dialog.is-danger {
+  border-left-color: #d64545;
+}
+
+#lod-modal-root .lm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px;
+  background: #131418;
+  border-bottom: 1px solid #2a2d35;
+}
+
+#lod-modal-root .lm-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8e929c;
+}
+
+#lod-modal-root .lm-close {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+  color: #8e929c;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#lod-modal-root .lm-close:hover {
+  background: #1d1f25;
+  color: #f2f2f3;
+  border-color: #4a4e59;
+}
+
+#lod-modal-root .lm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+#lod-modal-root .lm-headline {
+  margin: 0;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.4px;
+  color: #f2f2f3;
+}
+
+#lod-modal-root .lm-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #b4b8c2;
+}
+
+/* Kartu pemain di dalam modal */
+#lod-modal-root .lm-player-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #131418;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+}
+
+#lod-modal-root .lm-player-av {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  background: #0e0f12;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#lod-modal-root .lm-player-av .av {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #8e929c;
+  transform: none;
+}
+
+#lod-modal-root .lm-player-av .av:has(img:not([style*="none"])) {
+  font-size: 0;
+  line-height: 0;
+}
+
+#lod-modal-root .lm-player-av .av img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border: 0;
+  border-radius: 0;
+  transform: none;
+}
+
+#lod-modal-root .lm-player-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#lod-modal-root .lm-player-meta strong {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #f2f2f3;
+}
+
+#lod-modal-root .lm-player-meta span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #8e929c;
+}
+
+/* Key-value breakdown */
+#lod-modal-root .lm-kv-list {
+  border-top: 1px solid #2a2d35;
+  border-bottom: 1px solid #2a2d35;
+}
+
+#lod-modal-root .lm-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid #23262e;
+  font-variant-numeric: tabular-nums;
+}
+
+#lod-modal-root .lm-kv-row:last-child {
+  border-bottom: 0;
+}
+
+#lod-modal-root .lm-kv-row span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #8e929c;
+}
+
+#lod-modal-root .lm-kv-row strong {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f2f2f3;
+}
+
+#lod-modal-root .lm-kv-row strong.is-accent {
+  color: var(--accent, #d99a2b);
+}
+
+#lod-modal-root .lm-kv-row strong.is-bad-txt {
+  color: #d64545;
+}
+
+/* Persetujuan Tim & Pemain */
+#lod-modal-root .lm-approval-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#lod-modal-root .lm-approval-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #131418;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+}
+
+#lod-modal-root .lm-lbl {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #8e929c;
+}
+
+#lod-modal-root .lm-note {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #c8cbd3;
+}
+
+#lod-modal-root .lm-pill {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+#lod-modal-root .lm-pill.is-ok {
+  color: #35a866;
+  border-color: #35a866;
+  background: rgba(53, 168, 102, 0.1);
+}
+
+#lod-modal-root .lm-pill.is-no {
+  color: #d64545;
+  border-color: #d64545;
+  background: rgba(214, 69, 69, 0.1);
+}
+
+/* Moral / Kesabaran */
+#lod-modal-root .lm-patience {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#lod-modal-root .lm-patience-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#lod-modal-root .lm-patience-val {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#lod-modal-root .lm-patience-val.is-ok { color: #35a866; }
+#lod-modal-root .lm-patience-val.is-warn { color: #d99a2b; }
+#lod-modal-root .lm-patience-val.is-bad { color: #d64545; }
+
+#lod-modal-root .lm-bar {
+  width: 100%;
+  height: 6px;
+  background: #0e0f12;
+  border: 1px solid #2a2d35;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+#lod-modal-root .lm-bar i {
+  display: block;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+#lod-modal-root .lm-bar i.is-ok { background: #35a866; }
+#lod-modal-root .lm-bar i.is-warn { background: #d99a2b; }
+#lod-modal-root .lm-bar i.is-bad { background: #d64545; }
+
+/* Input tawaran */
+#lod-modal-root .lm-offer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#lod-modal-root .lm-offer-row {
+  display: flex;
+  align-items: stretch;
+  background: #0e0f12;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+}
+
+#lod-modal-root .lm-offer-row:focus-within {
+  border-color: var(--accent, #d99a2b);
+}
+
+#lod-modal-root .lm-prefix,
+#lod-modal-root .lm-suffix {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #131418;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8e929c;
+}
+
+#lod-modal-root .lm-prefix { border-right: 1px solid #2a2d35; }
+#lod-modal-root .lm-suffix { border-left: 1px solid #2a2d35; }
+
+#lod-modal-root #lm-offer-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #f2f2f3;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#lod-modal-root .lm-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#lod-modal-root .lm-chip {
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  background: #131418;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+  color: #c8cbd3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#lod-modal-root .lm-chip:hover {
+  background: #1d1f25;
+  border-color: #4a4e59;
+  color: #f2f2f3;
+}
+
+/* Pesan feedback */
+#lod-modal-root .lm-feedback {
+  padding: 9px 12px;
+  border: 1px solid #2a2d35;
+  border-left-width: 3px;
+  border-radius: 2px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #e4e6eb;
+  background: #131418;
+}
+
+#lod-modal-root .lm-feedback.is-ok {
+  border-left-color: #35a866;
+  background: rgba(53, 168, 102, 0.08);
+}
+
+#lod-modal-root .lm-feedback.is-warn {
+  border-left-color: #d99a2b;
+  background: rgba(217, 154, 43, 0.08);
+}
+
+#lod-modal-root .lm-feedback.is-bad {
+  border-left-color: #d64545;
+  background: rgba(214, 69, 69, 0.08);
+}
+
+/* Footer modal */
+#lod-modal-root .lm-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #131418;
+  border-top: 1px solid #2a2d35;
+}
+
+#lod-modal-root .lm-btn {
+  margin: 0;
+  padding: 9px 16px;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+#lod-modal-root .lm-btn.is-ghost {
+  background: transparent;
+  color: #f2f2f3;
+}
+
+#lod-modal-root .lm-btn.is-ghost:hover {
+  background: #1d1f25;
+  border-color: #4a4e59;
+}
+
+#lod-modal-root .lm-btn.is-primary {
+  background: var(--accent, #d99a2b);
+  border-color: var(--accent, #d99a2b);
+  color: var(--accent-fg, #0e0f12);
+}
+
+#lod-modal-root .lm-btn.is-primary:hover {
+  filter: brightness(0.92);
+}
+
+#lod-modal-root .lm-btn.is-danger {
+  background: #d64545;
+  border-color: #d64545;
+  color: #ffffff;
+}
+
+#lod-modal-root .lm-btn.is-danger:hover {
+  filter: brightness(0.92);
+}
+
+/* ---------- Tahap A+: Status Menunggu & Widget Kontrol Hari Sidebar ---------- */
+#dash #view .mk-btn-buy.is-pending {
+  color: var(--accent, #d99a2b);
+  border-color: rgba(217, 154, 43, 0.45);
+  background: rgba(217, 154, 43, 0.06);
+  opacity: 0.9;
+}
+
+#lod-modal-root .lm-btn-sm {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+#lod-day-bar {
+  margin: auto 10px 10px;
+  padding: 10px 11px;
+  background: #131418;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#lod-day-bar + * {
+  margin-top: 0 !important;
+}
+
+#lod-day-bar .ldb-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  color: #8e929c;
+}
+
+#lod-day-bar .ldb-date {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #f2f2f3;
+}
+
+#lod-day-bar .ldb-info {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.25;
+  color: #9ea3af;
+}
+
+#lod-day-bar .ldb-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+#lod-day-bar .ldb-btn {
+  margin: 0;
+  padding: 7px 6px;
+  background: transparent;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  color: #f2f2f3;
+  cursor: pointer;
+}
+
+#lod-day-bar .ldb-btn:hover:not(:disabled) {
+  background: #1d1f25;
+  border-color: #4a4e59;
+}
+
+#lod-day-bar .ldb-btn.is-primary {
+  background: var(--accent, #d99a2b);
+  border-color: var(--accent, #d99a2b);
+  color: var(--accent-fg, #0e0f12);
+}
+
+#lod-day-bar .ldb-btn.is-primary:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+#lod-day-bar .ldb-btn.is-stop {
+  background: #d64545;
+  border-color: #d64545;
+  color: #ffffff;
+}
+
+#lod-day-bar .ldb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Bursa Transfer: Search, Filter Tim & Nama Lengkap Tim ---------- */
+#dash #view .mk-search {
+  min-width: 190px;
+  padding: 8px 12px;
+  background: #131418;
+  border: 1px solid #2a2d35;
+  border-radius: 2px;
+  color: #f2f2f3;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  outline: none;
+}
+
+#dash #view .mk-search::placeholder {
+  color: #7c818d;
+}
+
+#dash #view .mk-search:focus {
+  border-color: var(--accent, #d99a2b);
+}
+
+#dash #view .mk-team-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+#dash #view .mk-team-short {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #e2e4ea;
+}
+
+#dash #view .mk-team-full {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #8e929c;
+}
+
+#dash #view tr[data-mk-row][hidden],
+#dash #view tr[data-mk-empty][hidden] {
+  display: none !important;
+}
+
+#dash #view .mk-empty-row td {
+  padding: 28px 16px;
+  text-align: center;
+  color: #8e929c;
+  font-size: 13px;
+}
+
+/* ---------- Skuad & Bursa: Transfer List ---------- */
+.sq-status.is-tlist {
+  margin-left: 6px;
+  color: #2ecc71;
+  border-color: rgba(46, 204, 113, 0.35);
+  background: rgba(46, 204, 113, 0.12);
+}
+
+.sq-btn-list {
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #e2e4ea;
+  background: #1a1c22;
+  border: 1px solid #323640;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sq-btn-list:hover {
+  border-color: var(--accent, #d99a2b);
+  color: #fff;
+}
+
+.sq-btn-list.is-listed {
+  color: #ff6b6b;
+  border-color: rgba(255, 107, 107, 0.4);
+  background: rgba(255, 107, 107, 0.08);
+}
+
+.sq-btn-list.is-listed:hover {
+  border-color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.16);
+}
+
+.mk-status-tag.is-mine {
+  color: var(--accent, #d99a2b);
+  border-color: rgba(217, 154, 43, 0.35);
+  background: rgba(217, 154, 43, 0.12);
+}
+
+/* ---------- Dropdown Status Skuad & Badge Terkunci ---------- */
+.sq-status-select {
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e6e8ee;
+  background: #171920;
+  border: 1px solid #323642;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.sq-status-select:hover,
+.sq-status-select:focus {
+  border-color: var(--accent, #d99a2b);
+  outline: none;
+}
+
+.mk-status-tag.is-locked {
+  color: #ff6b6b;
+  border-color: rgba(255, 107, 107, 0.35);
+  background: rgba(255, 107, 107, 0.12);
+}
+
+/* ---------- Kalender: Logo Tim Musuh ---------- */
+.cal-vs-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  max-width: 100%;
+}
+
+.cal-vs-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.cal-vs-logo img,
+.cal-vs-logo svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cal-vs-row .cal-match-lbl {
+  margin-top: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Keuangan Klub ---------- */
+.fin-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fin-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fin-title {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+}
+
+.fin-sub {
+  font-size: 12px;
+  color: #9aa2b2;
+  margin-top: 2px;
+}
+
+.fin-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fin-kpi {
+  background: #14171f;
+  border: 1px solid #262b38;
+  border-radius: 4px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fin-kpi-lbl {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #9aa2b2;
+}
+
+.fin-kpi-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: #e6e8ee;
+}
+
+.fin-panel {
+  background: #14171f;
+  border: 1px solid #262b38;
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+
+.fin-panel-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #cbd2df;
+  margin-bottom: 12px;
+}
+
+.fin-chart {
+  width: 100%;
+  height: 200px;
+  display: block;
+  background: #10131a;
+  border: 1px solid #202532;
+  border-radius: 3px;
+}
+
+.fin-axis {
+  stroke: #2c3344;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.fin-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 14px;
+}
+
+.fin-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fin-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.fin-bar-track {
+  width: 100%;
+  height: 7px;
+  background: #1f2430;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.fin-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent, #d99a2b);
+}
+
+.fin-bar-fill.is-pos {
+  background: #34d399;
+}
+
+.fin-bar-fill.is-neg {
+  background: #f87171;
+}
+
+.is-pos {
+  color: #34d399;
+}
+
+.is-neg {
+  color: #f87171;
+}
+
+.fin-amt {
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 980px) {
+  .fin-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Tabs Klasemen & Playoffs Bracket ---------- */
+.tb-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  margin: 4px 0 14px;
+}
+
+.tb-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: rgba(203, 213, 225, 0.65);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tb-tab:hover {
+  color: #f8fafc;
+}
+
+.tb-tab.is-active {
+  color: #ffffff;
+  border-bottom-color: var(--accent, #3b82f6);
+}
+
+.pf-notice {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  color: #cbd5e1;
+  font-size: 12px;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+}
+
+.pf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.pf-bracket-panel,
+.pf-rank-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1120px) {
+  .pf-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pf-bracket-scroll {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding: 22px 18px 30px;
+}
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: minmax(155px, 245px) 28px minmax(155px, 245px) 28px minmax(155px, 245px) 28px minmax(160px, 255px);
+  grid-template-rows: auto 144px 144px 144px;
+  row-gap: 28px;
+  width: 100%;
+  max-width: 1074px;
+  margin: 0 auto;
+  min-width: 709px;
+}
+
+.pf-col-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.85);
+  padding-bottom: 2px;
+}
+
+.pf-slot {
+  position: relative;
+  align-self: center;
+}
+
+.pf-zone-tag {
+  position: absolute;
+  top: -18px;
+  left: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.72);
+}
+
+.pf-conn {
+  position: relative;
+  height: 488px;
+}
+
+.pf-h,
+.pf-v {
+  position: absolute;
+  display: block;
+  background: rgba(148, 163, 184, 0.35);
+}
+
+.pf-h {
+  height: 1px;
+}
+
+.pf-v {
+  width: 1px;
+}
+
+.pf-card {
+  height: 116px;
+  box-sizing: border-box;
+  background: #0d1320;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pf-card.is-gf {
+  border-color: var(--accent, #3b82f6);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25);
+}
+
+.pf-card-head {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 10px;
+}
+
+.pf-code {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.pf-meta {
+  color: rgba(148, 163, 184, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-team {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.pf-team + .pf-team {
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.pf-team-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.pf-logo {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-logo img,
+.pf-logo svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pf-logo-empty {
+  width: 18px;
+  text-align: center;
+  color: rgba(148, 163, 184, 0.45);
+  font-size: 11px;
+}
+
+.pf-team-name {
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-team.is-tbd .pf-team-name {
+  font-weight: 500;
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.pf-team.is-lose {
+  opacity: 0.55;
+}
+
+.pf-team.is-me {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.pf-score {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  min-width: 16px;
+  text-align: right;
+  color: #94a3b8;
+}
+
+.pf-team.is-win .pf-score {
+  color: #ffffff;
+}
+
+.pf-champ {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  background: rgba(234, 179, 8, 0.14);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  color: #fde047;
+}
+
+.pf-rank-panel .tb-subbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-rank-panel .tb-table-wrap {
+  overflow-x: auto;
+}
+
+.pf-rank-panel .tb-table.pf-rank-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.pf-rank-panel .tb-table.pf-rank-table th,
+.pf-rank-panel .tb-table.pf-rank-table td {
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.pf-rank-panel .tb-table.pf-rank-table th.is-pos,
+.pf-rank-panel .tb-table.pf-rank-table td.is-pos {
+  width: 40px;
+  text-align: center;
+}
+
+.pf-rank-panel .tb-table.pf-rank-table th.is-num,
+.pf-rank-panel .tb-table.pf-rank-table td.is-num {
+  width: 72px;
+  text-align: right;
+}
+
+.pf-rank-panel .tb-team-cell {
+  gap: 8px;
+  min-width: 0;
+}
+
+.pf-rank-panel .tb-team-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-rank-panel .tb-table.pf-rank-table tbody td {
+  padding: 20px 12px;
+}
+
+.pf-rank-note {
+  margin-top: auto;
+  font-size: 11px;
+  color: rgba(148, 163, 184, 0.78);
+  padding: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.pf-season-done {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background: rgba(234, 179, 8, 0.1);
+  border: 1px solid rgba(234, 179, 8, 0.42);
+  color: #fde68a;
+  font-size: 12px;
+}
+
+.pf-new-season-btn {
+  appearance: none;
+  border: 0;
+  background: var(--accent, #3b82f6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pf-new-season-btn:hover {
+  filter: brightness(1.1);
+}
+
+.ait-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ait-panel {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 12px 14px;
+}
+
+.ait-panel.is-alert {
+  border-color: rgba(234, 179, 8, 0.48);
+  background: rgba(234, 179, 8, 0.08);
+}
+
+.ait-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.ait-head span,
+.ait-muted,
+.ait-empty {
+  color: rgba(203, 213, 225, 0.72);
+  font-size: 11px;
+}
+
+.ait-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ait-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.ait-main,
+.ait-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ait-meta {
+  margin-left: auto;
+  text-align: right;
+}
+
+.ait-fee {
+  color: #fde68a;
+  font-size: 12px;
+}
+
+.ait-btn {
+  appearance: none;
+  border: 0;
+  background: var(--accent, #3b82f6);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 7px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ait-btn:hover {
+  filter: brightness(1.1);
+}
+
+.ait-ask-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.ait-ask-label {
+  display: block;
+  font-size: 11px;
+  color: rgba(203, 213, 225, 0.85);
+  margin-bottom: 6px;
+}
+
+.ait-ask-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ait-ask-input {
+  flex: 1;
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #f8fafc;
+  padding: 8px 10px;
+  font-size: 13px;
+}
